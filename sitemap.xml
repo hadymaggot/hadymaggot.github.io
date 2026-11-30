@@ -2,15 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
       <loc>https://hadymaggot.github.io/</loc>
-      <lastmod>2026-11-28</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog.html</loc>
-      <lastmod>2026-11-28</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
+   </url>
+   <url>
+      <loc>https://hadymaggot.github.io/blog/phpunit-test-hilang-bind-mount-docker-windows/</loc>
+      <lastmod>2026-12-01</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.7</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/stack-compose-parsial-penyebab-e2e-gagal/</loc>
@@ -212,7 +218,7 @@
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/docker/</loc>
-      <lastmod>2026-11-28</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
@@ -278,13 +284,13 @@
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/testing/</loc>
-      <lastmod>2026-11-28</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/troubleshooting/</loc>
-      <lastmod>2026-11-28</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
@@ -308,7 +314,7 @@
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/windows/</loc>
-      <lastmod>2026-11-18</lastmod>
+      <lastmod>2026-12-01</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>

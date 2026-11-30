@@ -215,6 +215,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "phpunit-test-hilang-bind-mount-docker-windows",
+     "t": "PHPUnit Melewatkan Test Diam-diam di Bind Mount Windows"
+    },
+    {
      "id": "stack-compose-parsial-penyebab-e2e-gagal",
      "t": "Stack Compose Parsial: Penyebab E2E Gagal Berulang"
     },
@@ -650,6 +654,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 31,
-  "artikel": 29
+  "artikel": 30
  }
 }
