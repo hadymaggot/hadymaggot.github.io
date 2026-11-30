@@ -6,7 +6,26 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>PHPUnit Melewatkan Test Diam-diam di Bind Mount Windows</title>
+      <link>https://hadymaggot.github.io/blog/phpunit-test-hilang-bind-mount-docker-windows/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/phpunit-test-hilang-bind-mount-docker-windows/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Docker</category>
+      <category>Testing</category>
+      <category>Windows</category>
+      <category>Troubleshooting</category>
+      <description>PHPUnit di bind mount Docker Desktop Windows bisa melewatkan test tanpa warning. Hitung dengan --list-tests dan jalankan dari file system container.</description>
+      <content:encoded><![CDATA[<h3>Gejala</h3><p>Suite PHPUnit yang biasanya menjalankan 679 test tiba-tiba hanya menjalankan 92. Tidak ada warning dan tidak ada error, sehingga hasilnya tampak hijau. Opsi <code>--filter</code> dengan pola alternasi seperti <code>X|Y</code> menjawab &quot;No tests executed&quot; padahal kedua test itu ada di source.</p><h3>Penyebab dan diagnosis</h3><p>Pada bind mount Docker Desktop di Windows, <code>DirectoryIterator</code> dan <code>RecursiveDirectoryIterator</code> hanya melihat sebagian isi direktori. Kedua class itu memakai <code>rewinddir</code>. Pada kasus ini, hanya 43 dari 82 file di direktori test Feature yang terbaca, sedangkan <code>glob</code> dan <code>readdir</code> polos menampilkan semuanya. PHPUnit menemukan file test lewat iterator tersebut, sehingga file yang tidak terlihat tidak pernah dimuat. Recreate container dan memindahkan file ke subfolder tidak mengubah apa pun.</p><p>Diagnosis paling cepat adalah menghitung test yang terdeteksi lalu membandingkannya dengan jumlah yang seharusnya ada.</p><pre><code class="language-bash">docker exec &lt;container&gt; ./vendor/bin/phpunit --list-tests | grep -c &quot;^ - &quot;</code></pre><p>Jika angkanya jauh di bawah jumlah test sebenarnya, bug ini aktif.</p><h3>Perbaikan</h3><p>Salin kode ke file system container, lalu jalankan PHPUnit dari salinan itu. Direktori <code>vendor</code> cukup di-symlink untuk menjalankan kode yang sama dengan checkout utama.</p><pre><code class="language-bash">rm -rf /tmp/run-tests &amp;&amp; mkdir /tmp/run-tests
+cd &lt;app-dir&gt; &amp;&amp; tar cf - --exclude=./vendor --exclude=./node_modules --exclude=./storage/logs . | tar xf - -C /tmp/run-tests
+ln -s &lt;app-dir&gt;/vendor /tmp/run-tests/vendor
+mkdir -p /tmp/run-tests/storage/logs
+cd /tmp/run-tests &amp;&amp; ./vendor/bin/phpunit</code></pre><p>Hapus <code>/tmp/run-tests</code> setelah selesai.</p><p>Cara ini keliru jika yang diuji adalah kode dari worktree atau checkout lain. Symlink membuat autoloader me-resolve namespace aplikasi ke checkout utama, sehingga test menjalankan kode lama tanpa peringatan. Untuk kasus itu, salin direktori service ke container, salin <code>vendor</code> secara penuh (sekitar 170 MB), lalu regenerasi autoloader di salinan.</p><pre><code class="language-bash">docker cp &lt;service-dir&gt; &lt;container&gt;:/tmp/run-tests-x
+docker exec &lt;container&gt; cp -a &lt;app-dir&gt;/vendor /tmp/run-tests-x/vendor
+docker exec -w /tmp/run-tests-x &lt;container&gt; composer dump-autoload --no-scripts</code></pre><p>Langkah <code>dump-autoload</code> wajib. Classmap bawaan dapat memuat class dari perubahan yang belum di-commit di checkout utama, dan hasilnya error &quot;Failed to open stream&quot;.</p><h3>Akibat jika dilewatkan</h3><p>Suite yang hijau dengan separuh test hilang tampak sama dengan suite yang lengkap. Regresi pada file yang tidak ikut terbaca lolos ke review dan deploy, dan hasil yang dilaporkan sebagai lulus tidak punya nilai bukti. Selama bug aktif, angka dari run di bind mount tidak dapat dipercaya.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Stack Compose Parsial: Penyebab E2E Gagal Berulang</title>
       <link>https://hadymaggot.github.io/blog/stack-compose-parsial-penyebab-e2e-gagal/</link>
