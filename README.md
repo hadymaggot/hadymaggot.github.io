@@ -3,6 +3,8 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare_Workers-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![Python](https://img.shields.io/badge/Build-Python_3.11-3776AB?style=flat&logo=python&logoColor=white)
 [![sql_geojson tests](https://img.shields.io/github/actions/workflow/status/hadymaggot/hadymaggot.github.io/sql_geojson-tests.yml?branch=main&style=flat&label=sql_geojson%20tests)](https://github.com/hadymaggot/hadymaggot.github.io/actions/workflows/sql_geojson-tests.yml)
+[![Sponsor di GitHub](https://img.shields.io/badge/Sponsor_di-GitHub-ea4aaa?style=flat&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/hadymaggot)
+[![Dukung di Saweria](https://img.shields.io/badge/Dukung_di-Saweria-faae2b?style=flat&logo=buymeacoffee&logoColor=black)](https://saweria.co/hadymaggot)
 
 Situs pribadi Sapto Hadi (Ahadizapto) — profil, daftar proyek publik, dan
 blog teknis seputar security, operations, dan software engineering. Dibangun
