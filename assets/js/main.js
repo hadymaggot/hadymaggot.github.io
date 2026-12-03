@@ -78,7 +78,9 @@ const projects = [
     { name: 'hadymaggot.github.io', url: 'https://github.com/hadymaggot/hadymaggot.github.io', tag: 'web',
       desc: 'Situs ini: terminal interaktif sebagai menu, blog statis dengan RSS dan llms.txt, serta tool sql_geojson.' },
     { name: '9hs-ubuntu-fancyprompt', url: 'https://github.com/hadymaggot/9hs-ubuntu-fancyprompt', tag: 'ops',
-      desc: 'Prompt shell Ubuntu yang informatif.' }
+      desc: 'Prompt shell Ubuntu yang informatif.' },
+    { name: 'discord-event-bot', url: 'https://discord-event.wahanarekatekindo.co.id', tag: 'bot',
+      desc: 'Bot Discord multi-server (Rust, serenity/poise) dengan dashboard web: event berulang, reminder berlapis, RSVP via tombol, dan terjemahan otomatis.' }
 ];
 const wrtProjects = [
     { name: 'sistem-tata-kelola-regulasi', stack: 'TypeScript, Vue', desc: 'Sistem informasi tata kelola regulasi.' },
