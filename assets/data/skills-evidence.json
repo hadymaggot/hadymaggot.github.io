@@ -215,6 +215,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "jadwal-pembaruan-image-ci-dan-image-prune",
+     "t": "Jadwal Pembaruan Image CI dan Kewajiban Image Prune"
+    },
+    {
      "id": "phpunit-test-hilang-bind-mount-docker-windows",
      "t": "PHPUnit Melewatkan Test Diam-diam di Bind Mount Windows"
     },
@@ -654,6 +658,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 31,
-  "artikel": 30
+  "artikel": 31
  }
 }

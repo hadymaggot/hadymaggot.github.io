@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-04-jadwal-pembaruan-image-ci-dan-image-prune.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-01-phpunit-test-hilang-bind-mount-docker-windows.json",
       "featured": false
     },

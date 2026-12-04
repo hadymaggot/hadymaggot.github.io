@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Jadwal Pembaruan Image CI dan Kewajiban Image Prune](https://hadymaggot.github.io/blog/jadwal-pembaruan-image-ci-dan-image-prune/): Tag :latest pada image security scanner tidak otomatis segar; tanpa jadwal pull dan image prune, runner bisa memakai versi berumur bulanan.
 - [PHPUnit Melewatkan Test Diam-diam di Bind Mount Windows](https://hadymaggot.github.io/blog/phpunit-test-hilang-bind-mount-docker-windows/): PHPUnit di bind mount Docker Desktop Windows bisa melewatkan test tanpa warning. Hitung dengan --list-tests dan jalankan dari file system container.
 - [Stack Compose Parsial: Penyebab E2E Gagal Berulang](https://hadymaggot.github.io/blog/stack-compose-parsial-penyebab-e2e-gagal/): Test e2e yang gagal berulang sering berasal dari stack compose setengah jadi. Nyalakan semua service dengan file compose eksplisit.
 - [Urutan Layer Peta: localStorage untuk Preferensi Pengguna](https://hadymaggot.github.io/blog/urutan-layer-peta-localstorage-preferensi-pengguna/): Urutan tampilan layer adalah preferensi per pengguna. Simpan di localStorage, bukan endpoint server, dan uji drag-and-drop dengan mouse bertahap.
