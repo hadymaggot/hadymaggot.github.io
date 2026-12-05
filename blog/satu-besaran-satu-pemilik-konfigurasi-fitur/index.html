@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda | Ahadizapto</title>
+    <meta name="description" content="Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan serupa di tempat lain.">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="Engineering, DevOps, Architecture">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda">
+    <meta property="og:description" content="Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan serupa di tempat lain.">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/satu-besaran-satu-pemilik-konfigurasi-fitur.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda">
+    <meta property="article:published_time" content="2026-12-05">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="Engineering">
+    <meta property="article:tag" content="DevOps">
+    <meta property="article:tag" content="Architecture">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda">
+    <meta name="twitter:description" content="Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan serupa di tempat lain.">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/satu-besaran-satu-pemilik-konfigurasi-fitur.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/#article", "headline": "Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda", "description": "Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan serupa di tempat lain.", "image": ["https://hadymaggot.github.io/assets/images/og/satu-besaran-satu-pemilik-konfigurasi-fitur.png"], "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "id", "wordCount": 451, "keywords": "Engineering, DevOps, Architecture", "articleSection": "Engineering", "url": "https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda", "item": "https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda</nav>
+        <article>
+            <h1>Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-05">5 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/engineering/">Engineering</a><a href="/blog/tag/devops/">DevOps</a><span>Architecture</span></div>
+            <div class="post-body">
+                <p>Sebuah fitur sering punya beberapa variasi perilaku, misalnya cara sebuah entitas menentukan jangkauan atau ambang yang dipakainya. Pola yang paling cepat ditulis adalah menaruh pemetaan itu sebagai konstanta atau mapping tetap di kode: jenis A memakai nilai sekian, jenis B memakai nilai lain. Pola ini bekerja baik pada awalnya, tetapi mulai menyulitkan begitu jumlah variasi bertambah atau nilainya perlu berubah tanpa menunggu siklus deploy.</p><h3>Gejala yang muncul</h3><p>Tanda paling jelas adalah setiap perubahan kecil pada satu nilai ambang atau mode berujung pada pull request, review, build, dan deploy ulang, padahal perubahan itu semestinya setara dengan mengedit satu baris data. Tanda kedua, yang lebih berbahaya, adalah munculnya dua sumber kebenaran untuk besaran yang sama. Satu modul menyimpan angka toleransi di satu tempat, modul lain menyalin angka yang sama ke konstanta sendiri. Begitu salah satu diubah tanpa mengubah yang lain, perilaku sistem jadi tidak konsisten antar fitur yang seharusnya mengacu pada aturan yang sama.</p><h3>Penyebab</h3><p>Akar masalahnya adalah pencampuran dua hal yang berbeda: entitas yang memilih mode, dan entitas yang menjadi pemilik nilai. Ketika sebuah fitur baru perlu berperilaku berbeda tergantung kategori, cara termudah adalah menyalin nilai yang sudah ada ke tempat baru. Nilai itu lalu punya dua pemilik, dan tidak ada mekanisme yang memastikan keduanya tetap sinkron saat salah satunya diubah.</p><h3>Cara diagnosis</h3><p>Periksa setiap konstanta atau mapping tetap di kode yang menentukan perilaku fitur, lalu tanyakan apakah nilai itu sudah punya sumber lain di sistem. Pola pencarian yang berguna:</p><pre><code class="language-bash">grep -rn "THRESHOLD\|DEFAULT_MODE\|_CONFIG =" src/</code></pre><p>Jika ditemukan dua tempat yang menyimpan angka serupa untuk tujuan yang sama, itu tanda duplikasi pemilik. Diagnosis kedua adalah mengecek apakah menambah satu opsi baru pada fitur tersebut menuntut perubahan kode atau cukup menambah baris data.</p><h3>Perbaikan</h3><p>Pindahkan pilihan perilaku menjadi field per record yang dapat diedit melalui form atau endpoint, dengan daftar pilihan dibaca dari backend saat runtime, bukan konstanta yang ditulis di frontend. Untuk besaran seperti ambang atau toleransi, pastikan hanya satu entitas yang menjadi pemiliknya; entitas lain yang membutuhkan nilai itu hanya memilih mode atau mereferensikan pemiliknya, tidak menyalin angkanya. Struktur endpoint sederhana bisa berbentuk berikut.</p><pre><code class="language-json">{
+  "id": 101,
+  "mode": "inherit_from_parent",
+  "override_value": null
+}</code></pre><p>Untuk record lama yang sudah ada sebelum perubahan ini, nilai awal cukup diisi lewat satu migrasi data sekali jalan, bukan lewat kode yang terus membaca nilai lama secara implisit.</p><h3>Akibat jika aturan ini dilangggar</h3><p>Tanpa pemisahan pemilik yang jelas, sistem rentan terhadap drift konfigurasi: dua fitur yang semestinya konsisten mulai menampilkan hasil berbeda untuk kasus yang sama, dan penyebabnya sulit dilacak karena masing-masing modul tampak benar jika dibaca sendiri-sendiri. Investigasi insiden seperti ini memakan waktu lebih lama dibanding kalau konfigurasi terpusat sejak awal, karena yang perlu diperiksa bukan satu tempat, melainkan seluruh titik yang mungkin menyimpan salinan nilai yang sama.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/jadwal-pembaruan-image-ci-dan-image-prune/">Jadwal Pembaruan Image CI dan Kewajiban Image Prune</a><span>Tag :latest pada image security scanner tidak otomatis segar; tanpa jadwal pull dan image prune, runner bisa…</span></li><li><a href="/blog/entrypoint-tanpa-set-e-container-naik-migration-gagal/">Entrypoint Tanpa set -e: Container Naik, Migration Gagal</a><span>Entrypoint shell tanpa set -e membiarkan container tetap naik meskipun migration gagal, sehingga aplikasi…</span></li><li><a href="/blog/checklist-ops-sebelum-deploy/">Checklist Ops Sebelum Deploy ke Produksi</a><span>Daftar periksa sebelum rilis: dry-run, rollback, backup yang teruji, pengelolaan secret, dan observability.</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/jadwal-pembaruan-image-ci-dan-image-prune/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Jadwal Pembaruan Image CI dan Kewajiban Image Prune</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>
