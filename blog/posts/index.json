@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-05-satu-besaran-satu-pemilik-konfigurasi-fitur.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-04-jadwal-pembaruan-image-ci-dan-image-prune.json",
       "featured": false
     },
