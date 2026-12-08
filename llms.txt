@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti](https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/): Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.
 - [Rumus di Slide PDF Lolos dari pdftotext](https://hadymaggot.github.io/blog/rumus-slide-pdf-lolos-dari-pdftotext/): pdftotext hanya membaca lapisan teks. Rumus berupa image di slide PDF terlewat, jadi periksa image sebelum menyimpulkan dokumen tidak membahas sesuatu.
 - [Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda](https://hadymaggot.github.io/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/): Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan serupa di tempat lain.
 - [Jadwal Pembaruan Image CI dan Kewajiban Image Prune](https://hadymaggot.github.io/blog/jadwal-pembaruan-image-ci-dan-image-prune/): Tag :latest pada image security scanner tidak otomatis segar; tanpa jadwal pull dan image prune, runner bisa memakai versi berumur bulanan.

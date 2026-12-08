@@ -120,6 +120,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "pesan-commit-tanpa-rujukan-orang",
+     "t": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti"
+    },
+    {
      "id": "docker-windows-crlf-dan-devnull",
      "t": "Gotcha Docker di Windows: CRLF pada Bind Mount dan /dev/null"
     }
@@ -450,6 +454,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "pesan-commit-tanpa-rujukan-orang",
+     "t": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti"
+    },
+    {
      "id": "gitleaks-celah-rename-detection",
      "t": "Gitleaks Melewatkan Secret pada Commit Rename"
     },
@@ -658,6 +666,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 31,
-  "artikel": 33
+  "artikel": 34
  }
 }
