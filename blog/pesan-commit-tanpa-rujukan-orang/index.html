@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti | Ahadizapto</title>
+    <meta name="description" content="Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="Workflow, Engineering, Tooling">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti">
+    <meta property="og:description" content="Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/pesan-commit-tanpa-rujukan-orang.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti">
+    <meta property="article:published_time" content="2026-12-08">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="Workflow">
+    <meta property="article:tag" content="Engineering">
+    <meta property="article:tag" content="Tooling">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti">
+    <meta name="twitter:description" content="Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/pesan-commit-tanpa-rujukan-orang.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/#article", "headline": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti", "description": "Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.", "image": ["https://hadymaggot.github.io/assets/images/og/pesan-commit-tanpa-rujukan-orang.png"], "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "id", "wordCount": 414, "keywords": "Workflow, Engineering, Tooling", "articleSection": "Workflow", "url": "https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti", "item": "https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti</nav>
+        <article>
+            <h1>Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-08">8 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/workflow/">Workflow</a><a href="/blog/tag/engineering/">Engineering</a><a href="/blog/tag/tooling/">Tooling</a></div>
+            <div class="post-body">
+                <p>Pesan commit sering membawa jejak keputusan sosial, seperti "menyesuaikan dengan versi milik X", "mengikuti keputusan Y", atau "mengembalikan ke pemilik kodenya". Saat ditulis, kalimat seperti itu terasa informatif karena konteks diskusinya masih segar. Beberapa bulan kemudian konteks itu sudah hilang, sedangkan riwayat git tetap menyimpannya.</p><h3>Mengapa rujukan orang tidak layak masuk riwayat</h3><p>Riwayat git adalah catatan permanen tentang perubahan kode. Orang yang membaca <code>git log</code> atau <code>git blame</code> ingin tahu apa yang berubah dan apa alasan teknisnya. Nama orang tidak menjawab keduanya. Rujukan kepemilikan juga cepat basi: anggota tim berganti, modul berpindah tangan, dan kalimat "mengikuti X" tidak lagi menjelaskan apa pun. Pada repository publik, atau repository yang kelak dibuka, nama tersebut juga membocorkan struktur organisasi dan dinamika tim yang tidak relevan bagi orang luar. Riwayat yang sudah di-push sulit diperbaiki tanpa force push, padahal force push mengganggu semua clone yang ada.</p><h3>Mendeteksi pola yang sudah terlanjur masuk</h3><p>Pesan bermasalah dapat ditemukan dengan pencarian sederhana pada riwayat. Pola di bawah ini perlu disesuaikan dengan bahasa yang dipakai tim.</p><pre><code class="language-bash">git log --oneline -i -E --grep='mengikuti |milik |pemilik kode|sesuai arahan'</code></pre><p>Commit yang belum di-push dapat diperbaiki dengan <code>git commit --amend</code> atau interactive rebase. Untuk commit yang sudah berada di branch bersama, menulis ulang riwayat hanya demi pesan commit jarang sebanding dengan risikonya, jadi pencegahan pada commit berikutnya lebih tepat.</p><h3>Mencegah lewat commit-msg hook</h3><p>Hook <code>commit-msg</code> berjalan sebelum commit tercipta dan dapat menolak pesan yang memuat pola tertentu.</p><pre><code class="language-bash">#!/usr/bin/env bash
+# commit-msg hook: reject messages that reference people or ownership
+msg_file="$1"
+if grep -qiE 'mengikuti (punya|milik|versi|arahan) |milik [a-z]+|pemilik kode|sesuai arahan' "$msg_file"; then
+  echo "ERROR: commit message references a person or ownership; describe the change instead" &gt;&amp;2
+  exit 1
+fi</code></pre><p>Hook di <code>.git/hooks</code> tidak ikut ter-commit. Agar berlaku bagi seluruh tim, simpan hook di direktori yang ikut di-version, lalu aktifkan dengan <code>git config core.hooksPath &lt;dir&gt;</code>. Pola yang terlalu longgar akan menolak pesan yang sah, jadi daftar pola sebaiknya dimulai sempit dan diperluas sesuai temuan.</p><h3>Yang ditulis sebagai gantinya</h3><p>Subjek commit cukup menyebut perubahan dalam satu kalimat, misalnya <code>fix(export): pakai format tanggal ISO pada kolom periode</code>. Keputusan yang berbasis kepemilikan, misalnya memilih implementasi salah satu pihak saat konflik atau tidak menyentuh modul tim lain, dilaporkan lewat kanal diskusi tim dan tidak masuk ke pesan commit maupun komentar kode. Jika ada alasan teknis di balik keputusan itu, alasan teknis itulah yang ditulis di body, misalnya bahwa format tertentu dipertahankan karena konsumen downstream sudah bergantung padanya. Kalimat seperti itu tetap benar walaupun semua orang yang terlibat sudah pindah tim.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/daftar-tugas-adalah-petunjuk/">Daftar Tugas Adalah Petunjuk, Bukan Keadaan Kode</a><span>Butir belum dikerjakan pada daftar tugas atau ringkasan sesi belum tentu benar. Satu grep dapat menghemat…</span></li><li><a href="/blog/rumus-slide-pdf-lolos-dari-pdftotext/">Rumus di Slide PDF Lolos dari pdftotext</a><span>pdftotext hanya membaca lapisan teks. Rumus berupa image di slide PDF terlewat, jadi periksa image sebelum…</span></li><li><a href="/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/">Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda</a><span>Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan…</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/rumus-slide-pdf-lolos-dari-pdftotext/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Rumus di Slide PDF Lolos dari pdftotext</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>

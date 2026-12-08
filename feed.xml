@@ -6,7 +6,25 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti</title>
+      <link>https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Workflow</category>
+      <category>Engineering</category>
+      <category>Tooling</category>
+      <description>Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.</description>
+      <content:encoded><![CDATA[<p>Pesan commit sering membawa jejak keputusan sosial, seperti "menyesuaikan dengan versi milik X", "mengikuti keputusan Y", atau "mengembalikan ke pemilik kodenya". Saat ditulis, kalimat seperti itu terasa informatif karena konteks diskusinya masih segar. Beberapa bulan kemudian konteks itu sudah hilang, sedangkan riwayat git tetap menyimpannya.</p><h3>Mengapa rujukan orang tidak layak masuk riwayat</h3><p>Riwayat git adalah catatan permanen tentang perubahan kode. Orang yang membaca <code>git log</code> atau <code>git blame</code> ingin tahu apa yang berubah dan apa alasan teknisnya. Nama orang tidak menjawab keduanya. Rujukan kepemilikan juga cepat basi: anggota tim berganti, modul berpindah tangan, dan kalimat "mengikuti X" tidak lagi menjelaskan apa pun. Pada repository publik, atau repository yang kelak dibuka, nama tersebut juga membocorkan struktur organisasi dan dinamika tim yang tidak relevan bagi orang luar. Riwayat yang sudah di-push sulit diperbaiki tanpa force push, padahal force push mengganggu semua clone yang ada.</p><h3>Mendeteksi pola yang sudah terlanjur masuk</h3><p>Pesan bermasalah dapat ditemukan dengan pencarian sederhana pada riwayat. Pola di bawah ini perlu disesuaikan dengan bahasa yang dipakai tim.</p><pre><code class="language-bash">git log --oneline -i -E --grep='mengikuti |milik |pemilik kode|sesuai arahan'</code></pre><p>Commit yang belum di-push dapat diperbaiki dengan <code>git commit --amend</code> atau interactive rebase. Untuk commit yang sudah berada di branch bersama, menulis ulang riwayat hanya demi pesan commit jarang sebanding dengan risikonya, jadi pencegahan pada commit berikutnya lebih tepat.</p><h3>Mencegah lewat commit-msg hook</h3><p>Hook <code>commit-msg</code> berjalan sebelum commit tercipta dan dapat menolak pesan yang memuat pola tertentu.</p><pre><code class="language-bash">#!/usr/bin/env bash
+# commit-msg hook: reject messages that reference people or ownership
+msg_file="$1"
+if grep -qiE 'mengikuti (punya|milik|versi|arahan) |milik [a-z]+|pemilik kode|sesuai arahan' "$msg_file"; then
+  echo "ERROR: commit message references a person or ownership; describe the change instead" &gt;&amp;2
+  exit 1
+fi</code></pre><p>Hook di <code>.git/hooks</code> tidak ikut ter-commit. Agar berlaku bagi seluruh tim, simpan hook di direktori yang ikut di-version, lalu aktifkan dengan <code>git config core.hooksPath &lt;dir&gt;</code>. Pola yang terlalu longgar akan menolak pesan yang sah, jadi daftar pola sebaiknya dimulai sempit dan diperluas sesuai temuan.</p><h3>Yang ditulis sebagai gantinya</h3><p>Subjek commit cukup menyebut perubahan dalam satu kalimat, misalnya <code>fix(export): pakai format tanggal ISO pada kolom periode</code>. Keputusan yang berbasis kepemilikan, misalnya memilih implementasi salah satu pihak saat konflik atau tidak menyentuh modul tim lain, dilaporkan lewat kanal diskusi tim dan tidak masuk ke pesan commit maupun komentar kode. Jika ada alasan teknis di balik keputusan itu, alasan teknis itulah yang ditulis di body, misalnya bahwa format tertentu dipertahankan karena konsumen downstream sudah bergantung padanya. Kalimat seperti itu tetap benar walaupun semua orang yang terlibat sudah pindah tim.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Rumus di Slide PDF Lolos dari pdftotext</title>
       <link>https://hadymaggot.github.io/blog/rumus-slide-pdf-lolos-dari-pdftotext/</link>
