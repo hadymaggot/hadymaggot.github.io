@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-09-laravel-preventstrayrequests-test-tanpa-panggilan-keluar.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-08-pesan-commit-tanpa-rujukan-orang.json",
       "featured": false
     },

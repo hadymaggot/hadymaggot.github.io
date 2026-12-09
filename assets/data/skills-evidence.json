@@ -25,6 +25,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "laravel-preventstrayrequests-test-tanpa-panggilan-keluar",
+     "t": "Laravel preventStrayRequests: Test Tanpa Panggilan Keluar"
+    },
+    {
      "id": "entrypoint-tanpa-set-e-container-naik-migration-gagal",
      "t": "Entrypoint Tanpa set -e: Container Naik, Migration Gagal"
     },
@@ -666,6 +670,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 31,
-  "artikel": 34
+  "artikel": 35
  }
 }

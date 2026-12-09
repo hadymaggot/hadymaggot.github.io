@@ -6,7 +6,28 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Laravel preventStrayRequests: Test Tanpa Panggilan Keluar</title>
+      <link>https://hadymaggot.github.io/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Laravel</category>
+      <category>Testing</category>
+      <category>Troubleshooting</category>
+      <description>Test Laravel yang memanggil HTTP sungguhan bisa mengubah data bersama. preventStrayRequests menutup jalur itu, tetapi AWS SDK perlu Storage::fake.</description>
+      <content:encoded><![CDATA[<p>Sebuah test feature di Laravel dapat lulus di satu mesin dan gagal di mesin lain tanpa satu baris kode pun berubah. Pola yang umum adalah test hijau di CI tetapi merah di lokal, dan perbedaannya hanya terletak pada apakah service lain sedang berjalan dan dapat dijangkau. Gejala ini menandakan bahwa kode yang diuji mengirim request HTTP sungguhan keluar dari proses test.</p><h3>Penyebab</h3><p>Secara default Laravel tidak memblokir panggilan HTTP dari test. Selama test tidak memasang <code>Http::fake()</code>, setiap pemanggilan Http client berangkat ke endpoint asli. Jika service tujuan hidup, request diproses dan dapat mengubah data di environment bersama, misalnya sebuah flag pada service identitas yang juga dipakai sesi pengembangan lain. Jika service tujuan mati, hasil test bergantung pada cara kode menangani kegagalan.</p><p>Masalah ini menjadi tidak terlihat ketika client sengaja menelan seluruh exception demi ketahanan di produksi. Request yang gagal tidak meninggalkan jejak, request yang berhasil mengubah data tanpa ada yang memeriksa, dan status test ditentukan oleh kondisi jaringan, bukan oleh kebenaran logika.</p><h3>Diagnosis dan Perbaikan</h3><p>Cara tercepat untuk menemukan semua panggilan keluar adalah memasang penjaga di base TestCase sehingga setiap request tanpa fake langsung melempar exception.</p><pre><code class="language-php">abstract class TestCase extends BaseTestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Http::preventStrayRequests();
+    }
+}</code></pre><p>Test yang memang menguji integrasi dengan service lain wajib memasang fake sendiri:</p><pre><code class="language-php">Http::fake([
+    '&lt;service-host&gt;/*' =&gt; Http::response(['ok' =&gt; true], 200),
+]);</code></pre><p>Request yang lolos tanpa fake menghasilkan error berikut, sehingga sumbernya langsung terlihat di stack trace:</p><pre><code class="language-plaintext">Illuminate\Http\Client\StrayRequestException: Attempted request to [&lt;url&gt;] without a matching fake.</code></pre><p>Hasil suite setelah penjaga dipasang sekaligus menjadi bukti. Jika seluruh test tetap lulus tanpa perbaikan apa pun, berarti tidak ada test yang benar-benar bergantung pada panggilan keluar dan request tersebut hanya efek samping. Inventarisasi titik yang mengakses jaringan juga perlu mencakup job pengiriman webhook dan command terjadwal yang melakukan download data eksternal, karena keduanya mudah terlewat.</p><h3>Jalur yang Tidak Tertangkap</h3><p>Fungsi <code>preventStrayRequests()</code> hanya mengawasi Http facade milik Laravel. Disk S3 pada Storage berjalan melalui AWS SDK yang memiliki HTTP handler sendiri, sehingga upload ke S3 atau storage kompatibel seperti MinIO tetap berangkat tanpa peringatan. Untuk jalur ini, fake harus dipasang pada disk:</p><pre><code class="language-php">Storage::fake('s3');</code></pre><p>Hal yang sama berlaku untuk client lain yang tidak memakai Http facade, seperti SDK pihak ketiga, koneksi SMTP, atau socket langsung. Masing-masing memerlukan fake atau mock tersendiri.</p><h3>Akibat Jika Dibiarkan</h3><p>Suite test yang menyentuh service sungguhan menghasilkan status yang mencerminkan keadaan lingkungan, bukan kesehatan kode. Kegagalan di lokal dianggap flaky dan diabaikan, sementara test di CI lulus karena service tidak terjangkau dan exception ditelan. Data di environment bersama berubah diam-diam, dan penyebabnya sulit dilacak karena tidak ada log yang menghubungkan perubahan itu dengan eksekusi test.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti</title>
       <link>https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/</link>
