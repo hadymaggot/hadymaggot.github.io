@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Isolasi Database Uji: Override Env yang Diabaikan](https://hadymaggot.github.io/blog/isolasi-database-uji-override-env-diabaikan/): Override DATABASE_URL tidak berlaku jika settings membaca POSTGRES_DB. Buktikan database aktif lewat current_database() sebelum migrate atau test.
 - [Laravel preventStrayRequests: Test Tanpa Panggilan Keluar](https://hadymaggot.github.io/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/): Test Laravel yang memanggil HTTP sungguhan bisa mengubah data bersama. preventStrayRequests menutup jalur itu, tetapi AWS SDK perlu Storage::fake.
 - [Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti](https://hadymaggot.github.io/blog/pesan-commit-tanpa-rujukan-orang/): Pesan commit sebaiknya mencatat apa yang berubah, bukan siapa yang diikuti. Rujukan orang cepat basi dan tersimpan permanen di riwayat git.
 - [Rumus di Slide PDF Lolos dari pdftotext](https://hadymaggot.github.io/blog/rumus-slide-pdf-lolos-dari-pdftotext/): pdftotext hanya membaca lapisan teks. Rumus berupa image di slide PDF terlewat, jadi periksa image sebelum menyimpulkan dokumen tidak membahas sesuatu.

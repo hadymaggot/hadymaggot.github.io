@@ -86,6 +86,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "isolasi-database-uji-override-env-diabaikan",
+     "t": "Isolasi Database Uji: Override Env yang Diabaikan"
+    },
+    {
      "id": "ekspor-smart-dbf-utf8-dan-file-besar",
      "t": "Ekspor SMART Desktop: DBF UTF-8 dan File di Atas 2 GB"
     },
@@ -168,7 +172,12 @@
   {
    "n": "Django",
    "g": "dev",
-   "a": [],
+   "a": [
+    {
+     "id": "isolasi-database-uji-override-env-diabaikan",
+     "t": "Isolasi Database Uji: Override Env yang Diabaikan"
+    }
+   ],
    "p": [],
    "tag": null
   },
@@ -223,6 +232,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "isolasi-database-uji-override-env-diabaikan",
+     "t": "Isolasi Database Uji: Override Env yang Diabaikan"
+    },
+    {
      "id": "jadwal-pembaruan-image-ci-dan-image-prune",
      "t": "Jadwal Pembaruan Image CI dan Kewajiban Image Prune"
     },
@@ -276,6 +289,10 @@
    "n": "Docker Compose",
    "g": "ops",
    "a": [
+    {
+     "id": "isolasi-database-uji-override-env-diabaikan",
+     "t": "Isolasi Database Uji: Override Env yang Diabaikan"
+    },
     {
      "id": "stack-compose-parsial-penyebab-e2e-gagal",
      "t": "Stack Compose Parsial: Penyebab E2E Gagal Berulang"
@@ -346,6 +363,10 @@
    "n": "Redis",
    "g": "ops",
    "a": [
+    {
+     "id": "isolasi-database-uji-override-env-diabaikan",
+     "t": "Isolasi Database Uji: Override Env yang Diabaikan"
+    },
     {
      "id": "redis-aof-korup-setelah-reboot",
      "t": "Redis Crash-Loop karena AOF Korup Setelah Reboot"
@@ -669,7 +690,7 @@
  },
  "ringkas": {
   "skill": 47,
-  "berbukti": 31,
-  "artikel": 35
+  "berbukti": 32,
+  "artikel": 36
  }
 }
