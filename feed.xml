@@ -6,7 +6,26 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Isolasi Database Uji: Override Env yang Diabaikan</title>
+      <link>https://hadymaggot.github.io/blog/isolasi-database-uji-override-env-diabaikan/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/isolasi-database-uji-override-env-diabaikan/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Docker</category>
+      <category>Database</category>
+      <category>Testing</category>
+      <category>Python</category>
+      <description>Override DATABASE_URL tidak berlaku jika settings membaca POSTGRES_DB. Buktikan database aktif lewat current_database() sebelum migrate atau test.</description>
+      <content:encoded><![CDATA[<h3>Gejala dan Penyebab</h3><p>Sebuah container uji dijalankan dengan <code>docker compose run</code> dan override <code>-e DATABASE_URL=postgres://.../&lt;db_uji&gt;</code>. Migration dari branch fitur, script e2e, dan server uji berjalan tanpa error. Semua perubahan itu ternyata mendarat di database development yang dipakai stack lokal dengan image dari branch utama. Migration baru sudah ter-apply, data uji bercampur dengan data kerja, dan kolom NOT NULL baru dapat memutus aplikasi yang masih memakai image lama.</p><p>Penyebabnya sederhana. Settings Django tidak membaca <code>DATABASE_URL</code>, tetapi menyusun <code>DATABASES</code> dari variabel terpisah seperti <code>POSTGRES_DB</code> dan <code>POSTGRES_HOST</code>. Environment variable yang tidak dibaca kode tidak menimbulkan error. Variabel itu diabaikan begitu saja, dan container tetap memakai nilai dari file env compose, yaitu database development.</p><p>Pola yang sama berlaku untuk layanan stateful lain. Broker Celery dan cache Redis yang memakai db 0 milik development ikut menerima tulisan dari test. Fixture yang hanya mengalihkan <code>MEDIA_ROOT</code> juga tidak berpengaruh jika backend media yang aktif adalah storage S3, sehingga setiap test menulis object ke bucket development.</p><h3>Diagnosis Sebelum Menulis</h3><p>Nama variabel yang benar harus diambil dari kode settings, bukan dari konvensi umum. Sebelum menjalankan migrate atau script yang menulis data, buktikan database yang benar-benar terhubung:</p><pre><code class="language-bash">docker exec &lt;container&gt; python manage.py shell -c "from django.db import connection; c = connection.cursor(); c.execute('select current_database()'); print(c.fetchone())"
+docker exec &lt;container&gt; python manage.py shell -c "from django.conf import settings; print(settings.DATABASES['default']['NAME'])"</code></pre><p>Pemeriksaan ini menunjukkan nilai yang dipakai runtime, bukan nilai yang diasumsikan dari perintah <code>run</code>.</p><h3>Perbaikan</h3><p>Override harus memakai variabel yang dibaca settings, dan setiap layanan stateful mendapat namespace sendiri:</p><pre><code class="language-bash">docker compose run --rm \
+  -e POSTGRES_DB=&lt;db_uji&gt; \
+  -e REDIS_URL=redis://redis:6379/5 \
+  -e REDIS_CACHE_URL=redis://redis:6379/6 \
+  -e MEDIA_BACKEND=filesystem \
+  &lt;service&gt; python manage.py migrate</code></pre><p>Untuk storage, <code>conftest.py</code> sebaiknya memaksa <code>FileSystemStorage</code> sementara selama test, kecuali sebuah flag eksplisit meminta jalur S3. Jalur S3 diuji dengan container MinIO sementara yang memiliki bucket sendiri, bukan bucket development.</p><h3>Akibat Jika Dilanggar</h3><p>Database development menerima schema dari branch yang belum di-merge, sehingga pemulihannya memerlukan migrate mundur atau restore dari backup. Task Celery dari test dapat dikonsumsi worker development, dan object uji menumpuk di bucket development sampai job pembersihan berjalan. Bagian paling berbahaya adalah tidak adanya sinyal: tidak ada error, tidak ada peringatan, dan kerusakan baru terlihat ketika stack development gagal naik.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Laravel preventStrayRequests: Test Tanpa Panggilan Keluar</title>
       <link>https://hadymaggot.github.io/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/</link>
