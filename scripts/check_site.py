@@ -58,7 +58,7 @@ def local_target(ref):
     else:
         path = parsed.path
     # Situs project yang di-deploy terpisah di subpath domain yang sama -> eksternal.
-    if path == "/security-audit-kit" or path.startswith("/security-audit-kit/"):
+    if path == "/ronda-sentinel" or path.startswith("/ronda-sentinel/"):
         return None
     if not path.startswith("/"):
         return None

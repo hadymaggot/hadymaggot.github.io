@@ -103,7 +103,7 @@
     }
    ],
    "p": [
-    "security-audit-kit",
+    "ronda-sentinel",
     "sql_geojson",
     "hadymaggot.github.io"
    ],
@@ -137,7 +137,7 @@
     }
    ],
    "p": [
-    "security-audit-kit",
+    "ronda-sentinel",
     "mailserver",
     "private-tunneling",
     "9hs-ubuntu-fancyprompt"
@@ -158,7 +158,7 @@
     }
    ],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -524,7 +524,7 @@
     }
    ],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -540,7 +540,7 @@
    "g": "security",
    "a": [],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -554,7 +554,7 @@
     }
    ],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -563,7 +563,7 @@
    "g": "security",
    "a": [],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -581,7 +581,7 @@
     }
    ],
    "p": [
-    "security-audit-kit"
+    "ronda-sentinel"
    ],
    "tag": null
   },
@@ -681,7 +681,7 @@
   }
  ],
  "proyek": {
-  "security-audit-kit": "https://github.com/hadymaggot/security-audit-kit",
+  "ronda-sentinel": "https://github.com/hadymaggot/ronda-sentinel",
   "sql_geojson": "https://github.com/hadymaggot/hadymaggot.github.io/tree/main/tools/sql_geojson",
   "mailserver": "https://github.com/hadymaggot/mailserver",
   "private-tunneling": "https://github.com/hadymaggot/private-tunneling",
