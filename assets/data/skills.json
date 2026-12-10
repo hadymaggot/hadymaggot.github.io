@@ -108,8 +108,8 @@
   ]
  },
  "proyek": {
-  "security-audit-kit": {
-   "url": "https://github.com/hadymaggot/security-audit-kit",
+  "ronda-sentinel": {
+   "url": "https://github.com/hadymaggot/ronda-sentinel",
    "skills": [
     "Python",
     "Bash",
