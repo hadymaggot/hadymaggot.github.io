@@ -6,7 +6,46 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce</title>
+      <link>https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Security</category>
+      <category>Laravel</category>
+      <category>Testing</category>
+      <description>Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.</description>
+      <content:encoded><![CDATA[<p>Audit terhadap tabel permission pada aplikasi Laravel dengan Spatie Permission menunjukkan bahwa hampir separuh permission yang di-seed tidak pernah dipakai. Tidak ada middleware, policy, maupun pengecekan di frontend yang mereferensikannya. Permission itu hanya ada di seeder dan di daftar yang ditampilkan pada halaman manajemen role.</p>
+<h3>Gejala dan penyebab</h3>
+<p>Aplikasi terdiri dari beberapa service. Hanya service yang mengelola role dan pengguna yang memasang middleware permission. Service lain memutuskan akses dari role yang diteruskan gateway lewat header, mengikuti pola aplikasi lama. Transisi workflow dikendalikan method model yang membaca role aktor, bukan permission. Seeder tetap membuat permission granular dengan alasan kompatibilitas di masa depan.</p>
+<p>Akibatnya, admin melihat checkbox seperti <code>unit.create</code> di interface, mencabutnya dari sebuah role, dan tidak ada yang berubah: role itu tetap dapat membuat unit. Kontrol yang tampak aktif padahal tidak berfungsi lebih berbahaya daripada kontrol yang memang tidak ada, karena admin mengira akses sudah dibatasi.</p>
+<p>Ada pula dua sistem yang berjalan paralel. Permission dipakai untuk pengguna berbasis sesi, sedangkan ability pada token service account dibaca dari header. Nama keduanya mirip, sehingga ability token ikut ter-seed sebagai permission dan membingungkan orang yang membaca daftar.</p>
+<h3>Cara diagnosis</h3>
+<p>Ambil semua nama permission dari seeder, lalu hitung referensi tiap nama di seluruh kode dengan mengecualikan seeder dan catalog untuk interface. Bentuk pemanggilan yang perlu dicakup adalah string middleware, <code>can()</code>, <code>@can</code>, dan pengecekan di frontend.</p>
+<pre><code class="language-bash">while read -r p; do
+  n=$(grep -rn --exclude=RolePermissionSeeder.php --exclude=PermissionController.php \
+    -e "permission:$p" -e "'$p'" app routes frontend/src | wc -l)
+  echo "$n $p"
+done &lt; permissions.txt | sort -n</code></pre>
+<p>Nama dengan hasil 0 adalah kandidat dead dan harus diverifikasi manual, karena nama permission dapat disusun secara dinamis. Permission yang hanya dipakai untuk menyembunyikan menu juga perlu dibedakan dari enforcement: menyembunyikan menu tidak membuat backend menolak request.</p>
+<h3>Perbaikan</h3>
+<p>Ada dua pilihan. Permission yang tidak di-enforce dihapus dari seeder, atau dipertahankan dengan komentar yang menyebut statusnya sebagai rencana. Pilihan kedua hanya aman jika alasannya tertulis, sebab tanpa catatan itu tidak ada yang tahu apakah permission tersebut sengaja dibiarkan. Keputusan yang lebih besar, seperti menyatukan permission dan ability token atau memindahkan service lain ke middleware permission, sebaiknya dipisahkan dari pembersihan ini.</p>
+<p>Apa pun pilihannya, kunci hasilnya dengan test yang gagal ketika seeder memuat permission tanpa referensi dan tanpa entri di allowlist eksplisit.</p>
+<pre><code class="language-php">public function test_every_seeded_permission_is_enforced(): void
+{
+    $unused = collect(SeededPermissions::names())
+        -&gt;reject(fn ($name) =&gt; $this-&gt;isReferenced($name))
+        -&gt;diff(self::PLANNED)
+        -&gt;values()
+        -&gt;all();
+
+    $this-&gt;assertSame([], $unused);
+}</code></pre>
+<h3>Akibat jika dibiarkan</h3>
+<p>Permission mati terus bertambah setiap kali developer menyalin daftar dari seeder lama, dan rasio antara permission aktif dan permission kosong makin sulit dibaca. Admin akan mengonfigurasi role berdasarkan checkbox yang tidak berefek, lalu menganggap pembatasan sudah berlaku. Pada audit keamanan, kondisi ini dicatat sebagai kontrol yang tidak efektif, bukan sekadar kerapian kode.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Isolasi Database Uji: Override Env yang Diabaikan</title>
       <link>https://hadymaggot.github.io/blog/isolasi-database-uji-override-env-diabaikan/</link>

@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-13-audit-rbac-permission-seeded-tidak-dienforce.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-10-isolasi-database-uji-override-env-diabaikan.json",
       "featured": false
     },

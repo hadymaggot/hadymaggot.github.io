@@ -25,6 +25,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "audit-rbac-permission-seeded-tidak-dienforce",
+     "t": "Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce"
+    },
+    {
      "id": "laravel-preventstrayrequests-test-tanpa-panggilan-keluar",
      "t": "Laravel preventStrayRequests: Test Tanpa Panggilan Keluar"
     },
@@ -691,6 +695,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 36
+  "artikel": 37
  }
 }

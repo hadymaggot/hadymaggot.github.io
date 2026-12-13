@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce | Ahadizapto</title>
+    <meta name="description" content="Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="Security, Laravel, Testing">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce">
+    <meta property="og:description" content="Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/audit-rbac-permission-seeded-tidak-dienforce.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce">
+    <meta property="article:published_time" content="2026-12-13">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="Security">
+    <meta property="article:tag" content="Laravel">
+    <meta property="article:tag" content="Testing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce">
+    <meta name="twitter:description" content="Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/audit-rbac-permission-seeded-tidak-dienforce.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/#article", "headline": "Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce", "description": "Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.", "image": ["https://hadymaggot.github.io/assets/images/og/audit-rbac-permission-seeded-tidak-dienforce.png"], "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "id", "wordCount": 444, "keywords": "Security, Laravel, Testing", "articleSection": "Security", "url": "https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce", "item": "https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce</nav>
+        <article>
+            <h1>Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-13">13 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/security/">Security</a><a href="/blog/tag/laravel/">Laravel</a><a href="/blog/tag/testing/">Testing</a></div>
+            <div class="post-body">
+                <p>Audit terhadap tabel permission pada aplikasi Laravel dengan Spatie Permission menunjukkan bahwa hampir separuh permission yang di-seed tidak pernah dipakai. Tidak ada middleware, policy, maupun pengecekan di frontend yang mereferensikannya. Permission itu hanya ada di seeder dan di daftar yang ditampilkan pada halaman manajemen role.</p>
+<h3>Gejala dan penyebab</h3>
+<p>Aplikasi terdiri dari beberapa service. Hanya service yang mengelola role dan pengguna yang memasang middleware permission. Service lain memutuskan akses dari role yang diteruskan gateway lewat header, mengikuti pola aplikasi lama. Transisi workflow dikendalikan method model yang membaca role aktor, bukan permission. Seeder tetap membuat permission granular dengan alasan kompatibilitas di masa depan.</p>
+<p>Akibatnya, admin melihat checkbox seperti <code>unit.create</code> di interface, mencabutnya dari sebuah role, dan tidak ada yang berubah: role itu tetap dapat membuat unit. Kontrol yang tampak aktif padahal tidak berfungsi lebih berbahaya daripada kontrol yang memang tidak ada, karena admin mengira akses sudah dibatasi.</p>
+<p>Ada pula dua sistem yang berjalan paralel. Permission dipakai untuk pengguna berbasis sesi, sedangkan ability pada token service account dibaca dari header. Nama keduanya mirip, sehingga ability token ikut ter-seed sebagai permission dan membingungkan orang yang membaca daftar.</p>
+<h3>Cara diagnosis</h3>
+<p>Ambil semua nama permission dari seeder, lalu hitung referensi tiap nama di seluruh kode dengan mengecualikan seeder dan catalog untuk interface. Bentuk pemanggilan yang perlu dicakup adalah string middleware, <code>can()</code>, <code>@can</code>, dan pengecekan di frontend.</p>
+<pre><code class="language-bash">while read -r p; do
+  n=$(grep -rn --exclude=RolePermissionSeeder.php --exclude=PermissionController.php \
+    -e "permission:$p" -e "'$p'" app routes frontend/src | wc -l)
+  echo "$n $p"
+done &lt; permissions.txt | sort -n</code></pre>
+<p>Nama dengan hasil 0 adalah kandidat dead dan harus diverifikasi manual, karena nama permission dapat disusun secara dinamis. Permission yang hanya dipakai untuk menyembunyikan menu juga perlu dibedakan dari enforcement: menyembunyikan menu tidak membuat backend menolak request.</p>
+<h3>Perbaikan</h3>
+<p>Ada dua pilihan. Permission yang tidak di-enforce dihapus dari seeder, atau dipertahankan dengan komentar yang menyebut statusnya sebagai rencana. Pilihan kedua hanya aman jika alasannya tertulis, sebab tanpa catatan itu tidak ada yang tahu apakah permission tersebut sengaja dibiarkan. Keputusan yang lebih besar, seperti menyatukan permission dan ability token atau memindahkan service lain ke middleware permission, sebaiknya dipisahkan dari pembersihan ini.</p>
+<p>Apa pun pilihannya, kunci hasilnya dengan test yang gagal ketika seeder memuat permission tanpa referensi dan tanpa entri di allowlist eksplisit.</p>
+<pre><code class="language-php">public function test_every_seeded_permission_is_enforced(): void
+{
+    $unused = collect(SeededPermissions::names())
+        -&gt;reject(fn ($name) =&gt; $this-&gt;isReferenced($name))
+        -&gt;diff(self::PLANNED)
+        -&gt;values()
+        -&gt;all();
+
+    $this-&gt;assertSame([], $unused);
+}</code></pre>
+<h3>Akibat jika dibiarkan</h3>
+<p>Permission mati terus bertambah setiap kali developer menyalin daftar dari seeder lama, dan rasio antara permission aktif dan permission kosong makin sulit dibaca. Admin akan mengonfigurasi role berdasarkan checkbox yang tidak berefek, lalu menganggap pembatasan sudah berlaku. Pada audit keamanan, kondisi ini dicatat sebagai kontrol yang tidak efektif, bukan sekadar kerapian kode.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/">Laravel preventStrayRequests: Test Tanpa Panggilan Keluar</a><span>Test Laravel yang memanggil HTTP sungguhan bisa mengubah data bersama. preventStrayRequests menutup jalur…</span></li><li><a href="/blog/isolasi-database-uji-override-env-diabaikan/">Isolasi Database Uji: Override Env yang Diabaikan</a><span>Override DATABASE_URL tidak berlaku jika settings membaca POSTGRES_DB. Buktikan database aktif lewat…</span></li><li><a href="/blog/phpunit-test-hilang-bind-mount-docker-windows/">PHPUnit Melewatkan Test Diam-diam di Bind Mount Windows</a><span>PHPUnit di bind mount Docker Desktop Windows bisa melewatkan test tanpa warning. Hitung dengan --list-tests…</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/isolasi-database-uji-override-env-diabaikan/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Isolasi Database Uji: Override Env yang Diabaikan</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>
