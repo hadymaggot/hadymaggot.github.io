@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-15-slot-flex-shrink-0-menggencet-judul-halaman.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-13-audit-rbac-permission-seeded-tidak-dienforce.json",
       "featured": false
     },
