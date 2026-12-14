@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Slot Flex shrink-0 yang Menggencet Judul Halaman](https://hadymaggot.github.io/blog/slot-flex-shrink-0-menggencet-judul-halaman/): Blok lebar di slot flex shrink-0 memampatkan judul halaman menjadi satu kata per baris. Pisahkan slot kontrol dan slot blok lebar, lalu uji limpahan.
 - [Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce](https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/): Permission yang di-seed tetapi tidak dicek di kode menyesatkan admin. Audit dengan grep dan kunci dengan test konsistensi di CI.
 - [Isolasi Database Uji: Override Env yang Diabaikan](https://hadymaggot.github.io/blog/isolasi-database-uji-override-env-diabaikan/): Override DATABASE_URL tidak berlaku jika settings membaca POSTGRES_DB. Buktikan database aktif lewat current_database() sebelum migrate atau test.
 - [Laravel preventStrayRequests: Test Tanpa Panggilan Keluar](https://hadymaggot.github.io/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/): Test Laravel yang memanggil HTTP sungguhan bisa mengubah data bersama. preventStrayRequests menutup jalur itu, tetapi AWS SDK perlu Storage::fake.

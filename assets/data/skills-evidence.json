@@ -74,6 +74,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "slot-flex-shrink-0-menggencet-judul-halaman",
+     "t": "Slot Flex shrink-0 yang Menggencet Judul Halaman"
+    },
+    {
      "id": "layout-responsif-uji-tiga-lebar-400-1366-2560",
      "t": "Layout Responsif: Uji di 400px, 1366px, dan 2560px"
     },
@@ -196,6 +200,10 @@
    "n": "Playwright",
    "g": "dev",
    "a": [
+    {
+     "id": "slot-flex-shrink-0-menggencet-judul-halaman",
+     "t": "Slot Flex shrink-0 yang Menggencet Judul Halaman"
+    },
     {
      "id": "urutan-layer-peta-localstorage-preferensi-pengguna",
      "t": "Urutan Layer Peta: localStorage untuk Preferensi Pengguna"
@@ -695,6 +703,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 37
+  "artikel": 38
  }
 }

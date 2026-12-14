@@ -6,7 +6,43 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Slot Flex shrink-0 yang Menggencet Judul Halaman</title>
+      <link>https://hadymaggot.github.io/blog/slot-flex-shrink-0-menggencet-judul-halaman/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/slot-flex-shrink-0-menggencet-judul-halaman/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Frontend</category>
+      <category>Vue</category>
+      <category>Testing</category>
+      <category>Troubleshooting</category>
+      <description>Blok lebar di slot flex shrink-0 memampatkan judul halaman menjadi satu kata per baris. Pisahkan slot kontrol dan slot blok lebar, lalu uji limpahan.</description>
+      <content:encoded><![CDATA[<p>Komponen halaman daftar umumnya memakai baris judul berbasis flexbox. Judul dan deskripsi berada di kiri, sedangkan kontrol seperti Select atau Button berada di kanan. Pola ini mudah rusak ketika slot kanan diisi konten yang lebih besar daripada ukuran yang dirancang untuknya.</p><h3>Gejala yang Menyesatkan</h3><p>Judul halaman terpecah menjadi satu kata per baris dan seluruh halaman memiliki scrollbar horizontal. Console tidak menampilkan error, sehingga gejala ini mudah dikira masalah CSS global atau regresi pada stylesheet bersama. Akar masalahnya justru lokal. Slot kanan berisi banner keterangan atau kartu panel filtering selebar halaman, padahal slot itu hanya dirancang untuk kontrol setinggi satu baris.</p><h3>Mengapa Wadah shrink-0 Melimpah</h3><p>Wadah slot kanan diberi kelas <code>shrink-0</code> agar tombol aksi tidak ikut mengecil. Blok kiri diberi <code>min-w-0</code> agar teks panjang dapat membungkus. Kombinasi ini benar untuk kontrol kecil. Ketika slot kanan berisi blok lebar, flexbox tidak dapat mengecilkan wadahnya, sehingga seluruh kekurangan ruang diambil dari blok kiri. Judul dimampatkan sampai lebarnya hanya cukup untuk satu kata. Jika blok kanan lebih lebar daripada viewport, wadahnya melimpah keluar layar.</p><p>Deskripsi yang terlalu panjang menimbulkan masalah serupa dari arah sebaliknya. Blok kiri melebar dan mendorong tombol aksi turun baris. Karena itu, deskripsi pada baris judul sebaiknya berupa satu kalimat pendek.</p><h3>Pisahkan Slot Kontrol dan Slot Blok Lebar</h3><p>Perbaikannya adalah menyediakan tempat tersendiri untuk blok lebar. Slot kanan tetap khusus untuk kontrol, sedangkan slot baru dirender selebar halaman di antara baris judul dan tabel. Baris judul juga diberi <code>flex-wrap</code> sebagai jaring pengaman, sehingga kontrol yang tidak muat akan turun ke baris berikutnya alih-alih menggencet judul.</p><pre><code class="language-diff">-&lt;div class="flex items-start justify-between gap-4"&gt;
++&lt;div class="flex items-start justify-between gap-4 sm:flex-wrap"&gt;
+   &lt;div class="min-w-0"&gt;
+     &lt;h1&gt;{{ title }}&lt;/h1&gt;
+     &lt;p&gt;{{ description }}&lt;/p&gt;
+   &lt;/div&gt;
+   &lt;div class="shrink-0"&gt;
+     &lt;slot name="filters" /&gt;
+   &lt;/div&gt;
+ &lt;/div&gt;
++&lt;slot name="notice" /&gt;
+ &lt;DataTable :rows="rows" /&gt;</code></pre><p>Kontrak setiap slot perlu ditulis dalam dokumentasi komponen. Template yang mengisi slot dengan konten yang salah tetap dirender tanpa peringatan apa pun.</p><h3>Test Regresi yang Mengukur Hal yang Tepat</h3><p>Test end-to-end dengan Playwright dapat memeriksa semua halaman yang memakai komponen ini. Yang diperiksa adalah limpahan horizontal dan judul yang patah menjadi banyak baris, bukan lebar judul. Judul pendek memang sempit, sehingga assertion berbasis lebar hanya akan menghasilkan false positive.</p><pre><code class="language-typescript">test('page header has no overflow or broken title', async ({ page }) =&gt; {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('/&lt;page&gt;');
+  const overflow = await page.evaluate(() =&gt;
+    document.documentElement.scrollWidth &gt; document.documentElement.clientWidth
+  );
+  expect(overflow).toBe(false);
+  const lines = await page.locator('h1').evaluate((el) =&gt; {
+    const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
+    return Math.round(el.getBoundingClientRect().height / lineHeight);
+  });
+  expect(lines).toBeLessThanOrEqual(2);
+});</code></pre><p>Tanpa pemisahan slot dan test ini, setiap halaman baru yang menaruh banner di tempat kontrol akan rusak tanpa terdeteksi. Kerusakan itu baru terlihat ketika halaman tersebut dibuka pada layar sempit.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce</title>
       <link>https://hadymaggot.github.io/blog/audit-rbac-permission-seeded-tidak-dienforce/</link>
