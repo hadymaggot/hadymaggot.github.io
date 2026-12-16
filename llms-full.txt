@@ -4,6 +4,53 @@ Sumber: https://hadymaggot.github.io/blog.html. Penulis: Sapto Hadi (Ahadizapto)
 
 ---
 
+# Formulir Perbaikan Pentest: Status dari Uji Ulang
+
+- URL: https://hadymaggot.github.io/blog/formulir-perbaikan-pentest-status-dari-uji-ulang/
+- Tanggal: 2026-12-16
+- Penulis: Sapto Hadi (Ahadizapto)
+- Tag: Security, DevSecOps, Tooling
+
+> Formulir perbaikan pentest harus dihasilkan generator: status dihitung dari uji ulang terhadap baseline, bukan disunting tangan.
+
+Setelah laporan pentest diserahkan, tim perlu membuktikan bahwa setiap temuan sudah ditindaklanjuti. Bukti ini biasanya berbentuk formulir perbaikan. Isinya pendahuluan, tabel status per temuan, uraian perbaikan, langkah verifikasi, bukti, dan tanda tangan. Formulir seperti ini mudah berubah menjadi dokumen yang mencatat keadaan yang diharapkan, padahal yang seharusnya dicatat adalah keadaan yang sudah diuji.
+
+### Mengapa formulir manual tidak dapat dipercaya
+
+Formulir yang diisi tangan mencampur dua hal yang berbeda, yaitu klaim tim pengembang dan hasil verifikasi. Status Diperbaiki sering ditulis karena patch sudah di-commit, padahal belum di-deploy ke environment yang diuji. Bisa juga patch itu hanya menutup satu endpoint, sementara endpoint lain dengan celah yang sama masih terbuka. Begitu formulir disunting langsung, status tidak lagi terhubung dengan request dan response yang menjadi buktinya.
+
+### Status dihitung dari uji ulang terhadap baseline
+
+Pendekatan yang lebih jujur adalah memperlakukan formulir sebagai output generator, sama seperti laporan pentest itu sendiri. Hasil pengujian pertama disimpan sebagai baseline. Setiap kali modul uji dijalankan ulang, generator membandingkan temuan terbaru dengan baseline. Temuan yang tidak muncul lagi berstatus Diperbaiki, sedangkan temuan yang masih muncul berstatus Dalam Proses.
+def build_rows(baseline, latest, accepted):
+    still_open = {f["id"] for f in latest}
+    rows = []
+    for f in baseline:
+        if f["id"] in accepted:
+            status = "accepted"
+        elif f["id"] in still_open:
+            status = "in_progress"
+        else:
+            status = "fixed"
+        rows.append({**f, "status": status})
+    return rows
+
+Status yang boleh diisi lewat config hanyalah risiko yang diterima. Penerimaan risiko adalah keputusan manajerial dan tidak dapat dibuktikan dengan uji. Keputusan itu dicatat dalam file config yang di-commit, lengkap dengan alasan dan pihak yang menyetujuinya.
+accepted:
+  - id: <finding-id>
+    reason: "<alasan risiko diterima>"
+    approved_by: "<jabatan penyetuju>"
+
+### Data yang belum ada tetap menjadi placeholder
+
+Uraian perbaikan, penanggung jawab, dan detail environment diambil dari config. Jika suatu nilai belum tersedia, generator menulis placeholder yang mudah terlihat, bukan teks karangan yang tampak lengkap. Placeholder memaksa seseorang melengkapinya dengan sadar sebelum formulir ditandatangani. Bukti tiap temuan berasal dari request dan response hasil uji ulang, sehingga pemeriksa dapat mencocokkannya dengan laporan awal. Formulir dibuat setiap kali laporan berhasil disusun dan masih memuat temuan, tidak hanya pada putaran uji kedua, agar isinya selalu mengikuti hasil uji terakhir.
+
+### Akibat jika formulir disunting langsung
+
+Suntingan tangan akan tertimpa saat generator berjalan lagi. Akibat yang lebih buruk, tim bisa berhenti menjalankan generator agar suntingannya tidak hilang. Sejak itu status terlepas dari hasil uji, dan formulir yang ditandatangani menyatakan perbaikan yang tidak pernah diverifikasi. Pada audit berikutnya, temuan yang sama muncul lagi padahal dokumen sebelumnya mencatatnya sebagai Diperbaiki, sehingga kredibilitas seluruh proses tindak lanjut ikut dipertanyakan. Status yang dianggap keliru dikoreksi dengan memperbaiki config atau menjalankan ulang uji, bukan dengan mengubah output.
+
+---
+
 # Slot Flex shrink-0 yang Menggencet Judul Halaman
 
 - URL: https://hadymaggot.github.io/blog/slot-flex-shrink-0-menggencet-judul-halaman/

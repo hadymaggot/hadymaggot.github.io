@@ -6,7 +6,35 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Formulir Perbaikan Pentest: Status dari Uji Ulang</title>
+      <link>https://hadymaggot.github.io/blog/formulir-perbaikan-pentest-status-dari-uji-ulang/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/formulir-perbaikan-pentest-status-dari-uji-ulang/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Security</category>
+      <category>DevSecOps</category>
+      <category>Tooling</category>
+      <description>Formulir perbaikan pentest harus dihasilkan generator: status dihitung dari uji ulang terhadap baseline, bukan disunting tangan.</description>
+      <content:encoded><![CDATA[<p>Setelah laporan pentest diserahkan, tim perlu membuktikan bahwa setiap temuan sudah ditindaklanjuti. Bukti ini biasanya berbentuk formulir perbaikan. Isinya pendahuluan, tabel status per temuan, uraian perbaikan, langkah verifikasi, bukti, dan tanda tangan. Formulir seperti ini mudah berubah menjadi dokumen yang mencatat keadaan yang diharapkan, padahal yang seharusnya dicatat adalah keadaan yang sudah diuji.</p><h3>Mengapa formulir manual tidak dapat dipercaya</h3><p>Formulir yang diisi tangan mencampur dua hal yang berbeda, yaitu klaim tim pengembang dan hasil verifikasi. Status Diperbaiki sering ditulis karena patch sudah di-commit, padahal belum di-deploy ke environment yang diuji. Bisa juga patch itu hanya menutup satu endpoint, sementara endpoint lain dengan celah yang sama masih terbuka. Begitu formulir disunting langsung, status tidak lagi terhubung dengan request dan response yang menjadi buktinya.</p><h3>Status dihitung dari uji ulang terhadap baseline</h3><p>Pendekatan yang lebih jujur adalah memperlakukan formulir sebagai output generator, sama seperti laporan pentest itu sendiri. Hasil pengujian pertama disimpan sebagai baseline. Setiap kali modul uji dijalankan ulang, generator membandingkan temuan terbaru dengan baseline. Temuan yang tidak muncul lagi berstatus Diperbaiki, sedangkan temuan yang masih muncul berstatus Dalam Proses.</p><pre><code class="language-python">def build_rows(baseline, latest, accepted):
+    still_open = {f["id"] for f in latest}
+    rows = []
+    for f in baseline:
+        if f["id"] in accepted:
+            status = "accepted"
+        elif f["id"] in still_open:
+            status = "in_progress"
+        else:
+            status = "fixed"
+        rows.append({**f, "status": status})
+    return rows
+</code></pre><p>Status yang boleh diisi lewat config hanyalah risiko yang diterima. Penerimaan risiko adalah keputusan manajerial dan tidak dapat dibuktikan dengan uji. Keputusan itu dicatat dalam file config yang di-commit, lengkap dengan alasan dan pihak yang menyetujuinya.</p><pre><code class="language-yaml">accepted:
+  - id: &lt;finding-id&gt;
+    reason: "&lt;alasan risiko diterima&gt;"
+    approved_by: "&lt;jabatan penyetuju&gt;"
+</code></pre><h3>Data yang belum ada tetap menjadi placeholder</h3><p>Uraian perbaikan, penanggung jawab, dan detail environment diambil dari config. Jika suatu nilai belum tersedia, generator menulis placeholder yang mudah terlihat, bukan teks karangan yang tampak lengkap. Placeholder memaksa seseorang melengkapinya dengan sadar sebelum formulir ditandatangani. Bukti tiap temuan berasal dari request dan response hasil uji ulang, sehingga pemeriksa dapat mencocokkannya dengan laporan awal. Formulir dibuat setiap kali laporan berhasil disusun dan masih memuat temuan, tidak hanya pada putaran uji kedua, agar isinya selalu mengikuti hasil uji terakhir.</p><h3>Akibat jika formulir disunting langsung</h3><p>Suntingan tangan akan tertimpa saat generator berjalan lagi. Akibat yang lebih buruk, tim bisa berhenti menjalankan generator agar suntingannya tidak hilang. Sejak itu status terlepas dari hasil uji, dan formulir yang ditandatangani menyatakan perbaikan yang tidak pernah diverifikasi. Pada audit berikutnya, temuan yang sama muncul lagi padahal dokumen sebelumnya mencatatnya sebagai Diperbaiki, sehingga kredibilitas seluruh proses tindak lanjut ikut dipertanyakan. Status yang dianggap keliru dikoreksi dengan memperbaiki config atau menjalankan ulang uji, bukan dengan mengubah output.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Slot Flex shrink-0 yang Menggencet Judul Halaman</title>
       <link>https://hadymaggot.github.io/blog/slot-flex-shrink-0-menggencet-judul-halaman/</link>

@@ -531,6 +531,10 @@
    "g": "security",
    "a": [
     {
+     "id": "formulir-perbaikan-pentest-status-dari-uji-ulang",
+     "t": "Formulir Perbaikan Pentest: Status dari Uji Ulang"
+    },
+    {
      "id": "pentest-ke-test-otomatis",
      "t": "Dari Temuan Pentest ke Test Otomatis di CI"
     }
@@ -703,6 +707,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 38
+  "artikel": 39
  }
 }
