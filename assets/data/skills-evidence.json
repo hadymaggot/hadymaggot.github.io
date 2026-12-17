@@ -94,6 +94,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "ekstraksi-image-pdf-teks-putih-latar-transparan",
+     "t": "Ekstraksi Image PDF: Teks Putih di Latar Transparan"
+    },
+    {
      "id": "isolasi-database-uji-override-env-diabaikan",
      "t": "Isolasi Database Uji: Override Env yang Diabaikan"
     },
@@ -707,6 +711,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 39
+  "artikel": 40
  }
 }
