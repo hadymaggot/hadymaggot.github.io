@@ -2,15 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
       <loc>https://hadymaggot.github.io/</loc>
-      <lastmod>2026-12-17</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog.html</loc>
-      <lastmod>2026-12-17</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
+   </url>
+   <url>
+      <loc>https://hadymaggot.github.io/blog/tampilan-data-hemat-row-angka-status-di-filter/</loc>
+      <lastmod>2026-12-19</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.7</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/ekstraksi-image-pdf-teks-putih-latar-transparan/</loc>
@@ -290,13 +296,13 @@
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/engineering/</loc>
-      <lastmod>2026-12-08</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/frontend/</loc>
-      <lastmod>2026-12-15</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
@@ -380,7 +386,7 @@
    </url>
    <url>
       <loc>https://hadymaggot.github.io/blog/tag/web-development/</loc>
-      <lastmod>2026-11-27</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
