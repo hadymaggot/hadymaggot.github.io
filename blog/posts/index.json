@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-20-deploy-produksi-self-provisioning-tanpa-langkah-manual.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-19-tampilan-data-hemat-row-angka-status-di-filter.json",
       "featured": false
     },

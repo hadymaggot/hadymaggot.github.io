@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy Produksi Self-Provisioning: Tanpa Langkah Manual | Ahadizapto</title>
+    <meta name="description" content="Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="DevOps, Operations, CI/CD">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Deploy Produksi Self-Provisioning: Tanpa Langkah Manual">
+    <meta property="og:description" content="Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/deploy-produksi-self-provisioning-tanpa-langkah-manual.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Deploy Produksi Self-Provisioning: Tanpa Langkah Manual">
+    <meta property="article:published_time" content="2026-12-20">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="DevOps">
+    <meta property="article:tag" content="Operations">
+    <meta property="article:tag" content="CI/CD">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Deploy Produksi Self-Provisioning: Tanpa Langkah Manual">
+    <meta name="twitter:description" content="Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/deploy-produksi-self-provisioning-tanpa-langkah-manual.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/#article", "headline": "Deploy Produksi Self-Provisioning: Tanpa Langkah Manual", "description": "Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.", "image": ["https://hadymaggot.github.io/assets/images/og/deploy-produksi-self-provisioning-tanpa-langkah-manual.png"], "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "id", "wordCount": 326, "keywords": "DevOps, Operations, CI/CD", "articleSection": "DevOps", "url": "https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Deploy Produksi Self-Provisioning: Tanpa Langkah Manual", "item": "https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Deploy Produksi Self-Provisioning: Tanpa Langkah Manual</nav>
+        <article>
+            <h1>Deploy Produksi Self-Provisioning: Tanpa Langkah Manual</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-20">20 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/devops/">DevOps</a><a href="/blog/tag/operations/">Operations</a><a href="/blog/tag/ci-cd/">CI/CD</a></div>
+            <div class="post-body">
+                <p>Deploy yang masih memerlukan langkah tangan setelah pipeline selesai, seperti menyalin file data dengan scp, menjalankan seeder, atau mengunggah aset peta, menghasilkan environment yang tidak dapat dipasang ulang. Langkah semacam itu tidak tercatat, mudah terlupa, dan baru terlihat ketika server harus dibangun dari awal.</p><h3>Gejala</h3><p>Container naik dan healthcheck hijau, tetapi aplikasi kosong. Data master belum ada, akun awal belum dibuat, dan peta dasar tidak tampil. Di staging semuanya lengkap karena seseorang pernah menyiapkannya secara manual. Perbaikan tercepat adalah menyalin file ke server, dan hasilnya memang tampak selesai. Namun keadaan server kini menyimpang dari apa yang didefinisikan di repository.</p><h3>Penyebab</h3><p>Pipeline hanya menjamin image dan container berjalan, bukan kelengkapan data yang dibutuhkan aplikasi. Data pendukung berada di luar image, flag seeding bergantung pada isi file environment di server, dan aset besar seperti tile peta disiapkan sekali oleh satu orang. Ketiganya adalah ketergantungan implisit yang tidak dikelola pipeline.</p><h3>Perbaikan</h3><p>Setiap ketergantungan dipindahkan ke pipeline atau entrypoint. Job deploy menyalin file data pendukung dari repository ke direktori yang di-mount. Compose produksi memaksa flag seeding aktif, bukan menyerahkannya ke file environment.</p><pre><code class="language-yaml">services:
+  app:
+    environment:
+      SEED_MASTER_DATA: "1"
+    volumes:
+      - ./supporting-data:/app/data/supporting:ro
+</code></pre><p>Aset besar dihasilkan oleh job tersendiri yang memeriksa object storage lebih dulu dan hanya mengekstrak bila belum ada. Contohnya extract PMTiles dari data OpenStreetMap publik untuk basemap self-hosted.</p><pre><code class="language-bash">if ! aws s3 ls &quot;s3://&lt;bucket&gt;/basemap.pmtiles&quot; &gt; /dev/null 2&gt;&amp;1; then
+  pmtiles extract &lt;source-url&gt; basemap.pmtiles --bbox=&lt;bbox&gt;
+  aws s3 cp basemap.pmtiles &quot;s3://&lt;bucket&gt;/basemap.pmtiles&quot;
+fi
+</code></pre><p>Seeder dan job ekstraksi harus idempotent, karena akan berjalan pada setiap deploy. Seeder memakai upsert atas kunci yang stabil, dan akun awal dibuat hanya bila belum ada.</p><h3>Akibat jika dilanggar</h3><p>Setiap langkah manual menambah selisih antara repository dan server. Selisih itu muncul saat disaster recovery, pindah host, atau saat anggota tim lain melakukan deploy pertama dan mendapati aplikasi kosong tanpa petunjuk penyebabnya. Aturan praktisnya: jika sesuatu belum tersedia di produksi, perbaiki pipeline atau entrypoint, bukan server. Pengujian paling jujur adalah memasang ulang ke environment kosong dan memastikan aplikasi langsung berfungsi penuh.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/jadwal-pembaruan-image-ci-dan-image-prune/">Jadwal Pembaruan Image CI dan Kewajiban Image Prune</a><span>Tag :latest pada image security scanner tidak otomatis segar; tanpa jadwal pull dan image prune, runner bisa…</span></li><li><a href="/blog/checklist-ops-sebelum-deploy/">Checklist Ops Sebelum Deploy ke Produksi</a><span>Daftar periksa sebelum rilis: dry-run, rollback, backup yang teruji, pengelolaan secret, dan observability.</span></li><li><a href="/blog/satu-besaran-satu-pemilik-konfigurasi-fitur/">Satu Besaran, Satu Pemilik: Hindari Konstanta Ganda</a><span>Konfigurasi perilaku yang ditulis tetap di kode memaksa deploy untuk berubah dan mudah berbeda dari aturan…</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/tampilan-data-hemat-row-angka-status-di-filter/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Tampilan Data Hemat Row: Angka Status di Filter</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>
