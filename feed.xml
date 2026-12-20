@@ -6,7 +6,29 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Deploy Produksi Self-Provisioning: Tanpa Langkah Manual</title>
+      <link>https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>DevOps</category>
+      <category>Operations</category>
+      <category>CI/CD</category>
+      <description>Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.</description>
+      <content:encoded><![CDATA[<p>Deploy yang masih memerlukan langkah tangan setelah pipeline selesai, seperti menyalin file data dengan scp, menjalankan seeder, atau mengunggah aset peta, menghasilkan environment yang tidak dapat dipasang ulang. Langkah semacam itu tidak tercatat, mudah terlupa, dan baru terlihat ketika server harus dibangun dari awal.</p><h3>Gejala</h3><p>Container naik dan healthcheck hijau, tetapi aplikasi kosong. Data master belum ada, akun awal belum dibuat, dan peta dasar tidak tampil. Di staging semuanya lengkap karena seseorang pernah menyiapkannya secara manual. Perbaikan tercepat adalah menyalin file ke server, dan hasilnya memang tampak selesai. Namun keadaan server kini menyimpang dari apa yang didefinisikan di repository.</p><h3>Penyebab</h3><p>Pipeline hanya menjamin image dan container berjalan, bukan kelengkapan data yang dibutuhkan aplikasi. Data pendukung berada di luar image, flag seeding bergantung pada isi file environment di server, dan aset besar seperti tile peta disiapkan sekali oleh satu orang. Ketiganya adalah ketergantungan implisit yang tidak dikelola pipeline.</p><h3>Perbaikan</h3><p>Setiap ketergantungan dipindahkan ke pipeline atau entrypoint. Job deploy menyalin file data pendukung dari repository ke direktori yang di-mount. Compose produksi memaksa flag seeding aktif, bukan menyerahkannya ke file environment.</p><pre><code class="language-yaml">services:
+  app:
+    environment:
+      SEED_MASTER_DATA: "1"
+    volumes:
+      - ./supporting-data:/app/data/supporting:ro
+</code></pre><p>Aset besar dihasilkan oleh job tersendiri yang memeriksa object storage lebih dulu dan hanya mengekstrak bila belum ada. Contohnya extract PMTiles dari data OpenStreetMap publik untuk basemap self-hosted.</p><pre><code class="language-bash">if ! aws s3 ls &quot;s3://&lt;bucket&gt;/basemap.pmtiles&quot; &gt; /dev/null 2&gt;&amp;1; then
+  pmtiles extract &lt;source-url&gt; basemap.pmtiles --bbox=&lt;bbox&gt;
+  aws s3 cp basemap.pmtiles &quot;s3://&lt;bucket&gt;/basemap.pmtiles&quot;
+fi
+</code></pre><p>Seeder dan job ekstraksi harus idempotent, karena akan berjalan pada setiap deploy. Seeder memakai upsert atas kunci yang stabil, dan akun awal dibuat hanya bila belum ada.</p><h3>Akibat jika dilanggar</h3><p>Setiap langkah manual menambah selisih antara repository dan server. Selisih itu muncul saat disaster recovery, pindah host, atau saat anggota tim lain melakukan deploy pertama dan mendapati aplikasi kosong tanpa petunjuk penyebabnya. Aturan praktisnya: jika sesuatu belum tersedia di produksi, perbaiki pipeline atau entrypoint, bukan server. Pengujian paling jujur adalah memasang ulang ke environment kosong dan memastikan aplikasi langsung berfungsi penuh.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Tampilan Data Hemat Row: Angka Status di Filter</title>
       <link>https://hadymaggot.github.io/blog/tampilan-data-hemat-row-angka-status-di-filter/</link>

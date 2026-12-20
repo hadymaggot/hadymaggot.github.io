@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Deploy Produksi Self-Provisioning: Tanpa Langkah Manual](https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/): Produksi harus bisa dipasang ulang hanya dari pipeline. Seeding data master, akun awal, dan aset peta dibuat otomatis dan idempotent, bukan disalin manual.
 - [Tampilan Data Hemat Row: Angka Status di Filter](https://hadymaggot.github.io/blog/tampilan-data-hemat-row-angka-status-di-filter/): Kartu ringkasan yang mengulang angka filter status membuang ruang tabel. Letakkan hitungan di chip filter dan padatkan baris judul.
 - [Ekstraksi Image PDF: Teks Putih di Latar Transparan](https://hadymaggot.github.io/blog/ekstraksi-image-pdf-teks-putih-latar-transparan/): Angka di dalam diagram slide PDF adalah image yang tidak terbaca pdftotext; teks putih pada image RGBA baru terlihat di latar gelap.
 - [Formulir Perbaikan Pentest: Status dari Uji Ulang](https://hadymaggot.github.io/blog/formulir-perbaikan-pentest-status-dari-uji-ulang/): Formulir perbaikan pentest harus dihasilkan generator: status dihitung dari uji ulang terhadap baseline, bukan disunting tangan.
