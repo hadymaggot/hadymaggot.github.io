@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot | Ahadizapto</title>
+    <meta name="description" content="Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail…">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="Security, Architecture, Troubleshooting">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot">
+    <meta property="og:description" content="Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail…">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/scope-multi-tenant-tenant-id-bukan-pivot.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot">
+    <meta property="article:published_time" content="2026-12-21">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="Security">
+    <meta property="article:tag" content="Architecture">
+    <meta property="article:tag" content="Troubleshooting">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot">
+    <meta name="twitter:description" content="Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail…">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/scope-multi-tenant-tenant-id-bukan-pivot.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/#article", "headline": "Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot", "description": "Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail…", "image": ["https://hadymaggot.github.io/assets/images/og/scope-multi-tenant-tenant-id-bukan-pivot.png"], "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "id", "wordCount": 351, "keywords": "Security, Architecture, Troubleshooting", "articleSection": "Security", "url": "https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot", "item": "https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot</nav>
+        <article>
+            <h1>Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-21">21 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/security/">Security</a><a href="/blog/tag/architecture/">Architecture</a><a href="/blog/tag/troubleshooting/">Troubleshooting</a></div>
+            <div class="post-body">
+                <p>Sebuah akun operator membuka halaman laporan dan melihat angka nol di semua tahun. Akun setara di sistem referensi menampilkan data lengkap. Tidak ada error di log, response berstatus 200, dan array data kosong.</p><h3>Penyebab: scope mengikuti pivot</h3><p>Pada sistem referensi, satu akun operator terikat pada satu perusahaan, sehingga semua unit milik perusahaan itu terlihat. Implementasi baru membatasi data lewat tabel pivot assignment per unit. Aturan itu lebih ketat daripada aturan bisnis aslinya. Tabel pivot juga belum pernah diisi, sehingga join menghasilkan nol baris untuk setiap akun operator. Filtering yang terlalu ketat tidak menimbulkan error. Hasilnya hanya halaman kosong yang tampak wajar.</p><h3>Diagnosis</h3><p>Bandingkan halaman yang sama pada kedua sistem dengan akun yang setara. Selisih antara nol dan nilai nyata mengarah ke filtering, bukan ke perhitungan. Setelah itu bandingkan jumlah baris pivot dengan jumlah unit milik tenant yang sama.</p><pre><code class="language-sql">SELECT COUNT(*) FROM user_unit;
+SELECT COUNT(*) FROM unit WHERE company_id = '&lt;company&gt;';</code></pre><p>Hasil 0 pada query pertama dan angka positif pada query kedua memastikan bahwa pivot kosong yang memblokir data.</p><h3>Perbaikan: tenant ID sebagai scope utama</h3><p>Scope utama memakai identitas tenant yang diteruskan gateway lewat header, bukan relasi per unit. Jika identitas itu tidak ada, query mengembalikan hasil kosong. Fallback ke semua data akan membocorkan data lintas tenant.</p><pre><code class="language-php">public function scopeForAuth($query, array $ctx)
+{
+    if ($ctx['role'] !== 'operator') {
+        return $query;
+    }
+    if (empty($ctx['companyId'])) {
+        return $query-&gt;whereRaw('1 = 0');
+    }
+    return $query-&gt;where('company_id', $ctx['companyId']);
+}</code></pre><p>Pivot per unit tetap boleh ada sebagai pembatas tambahan di atas scope tenant, misalnya untuk ACL per unit di masa depan. Ia tidak boleh menjadi syarat utama.</p><h3>Audit semua titik query</h3><p>Bug seperti ini jarang hanya ada di satu tempat. Cari semua pemakaian pivot, lalu bedakan pembacaan sebagai scope dari penulisan assignment.</p><pre><code class="language-bash">grep -rn "user_unit" app/</code></pre><p>Titik yang perlu diperiksa mencakup endpoint index, show beserta otorisasinya, dashboard, serta modul transaksi yang melibatkan unit asal dan unit tujuan. Jika satu titik terlewat, daftar menampilkan data yang ditolak oleh halaman detail, atau sebaliknya. Verifikasi dengan smoke test per endpoint yang membandingkan jumlah baris dengan sistem referensi. Nilai nol pada modul tertentu hanya valid jika data memang tidak ada di sistem referensi.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/ekstraksi-image-pdf-teks-putih-latar-transparan/">Ekstraksi Image PDF: Teks Putih di Latar Transparan</a><span>Angka di dalam diagram slide PDF adalah image yang tidak terbaca pdftotext; teks putih pada image RGBA baru…</span></li><li><a href="/blog/formulir-perbaikan-pentest-status-dari-uji-ulang/">Formulir Perbaikan Pentest: Status dari Uji Ulang</a><span>Formulir perbaikan pentest harus dihasilkan generator: status dihitung dari uji ulang terhadap baseline…</span></li><li><a href="/blog/slot-flex-shrink-0-menggencet-judul-halaman/">Slot Flex shrink-0 yang Menggencet Judul Halaman</a><span>Blok lebar di slot flex shrink-0 memampatkan judul halaman menjadi satu kata per baris. Pisahkan slot…</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Deploy Produksi Self-Provisioning: Tanpa Langkah Manual</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>
