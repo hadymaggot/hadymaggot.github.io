@@ -6,7 +6,29 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot</title>
+      <link>https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Security</category>
+      <category>Architecture</category>
+      <category>Troubleshooting</category>
+      <description>Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail closed.</description>
+      <content:encoded><![CDATA[<p>Sebuah akun operator membuka halaman laporan dan melihat angka nol di semua tahun. Akun setara di sistem referensi menampilkan data lengkap. Tidak ada error di log, response berstatus 200, dan array data kosong.</p><h3>Penyebab: scope mengikuti pivot</h3><p>Pada sistem referensi, satu akun operator terikat pada satu perusahaan, sehingga semua unit milik perusahaan itu terlihat. Implementasi baru membatasi data lewat tabel pivot assignment per unit. Aturan itu lebih ketat daripada aturan bisnis aslinya. Tabel pivot juga belum pernah diisi, sehingga join menghasilkan nol baris untuk setiap akun operator. Filtering yang terlalu ketat tidak menimbulkan error. Hasilnya hanya halaman kosong yang tampak wajar.</p><h3>Diagnosis</h3><p>Bandingkan halaman yang sama pada kedua sistem dengan akun yang setara. Selisih antara nol dan nilai nyata mengarah ke filtering, bukan ke perhitungan. Setelah itu bandingkan jumlah baris pivot dengan jumlah unit milik tenant yang sama.</p><pre><code class="language-sql">SELECT COUNT(*) FROM user_unit;
+SELECT COUNT(*) FROM unit WHERE company_id = '&lt;company&gt;';</code></pre><p>Hasil 0 pada query pertama dan angka positif pada query kedua memastikan bahwa pivot kosong yang memblokir data.</p><h3>Perbaikan: tenant ID sebagai scope utama</h3><p>Scope utama memakai identitas tenant yang diteruskan gateway lewat header, bukan relasi per unit. Jika identitas itu tidak ada, query mengembalikan hasil kosong. Fallback ke semua data akan membocorkan data lintas tenant.</p><pre><code class="language-php">public function scopeForAuth($query, array $ctx)
+{
+    if ($ctx['role'] !== 'operator') {
+        return $query;
+    }
+    if (empty($ctx['companyId'])) {
+        return $query-&gt;whereRaw('1 = 0');
+    }
+    return $query-&gt;where('company_id', $ctx['companyId']);
+}</code></pre><p>Pivot per unit tetap boleh ada sebagai pembatas tambahan di atas scope tenant, misalnya untuk ACL per unit di masa depan. Ia tidak boleh menjadi syarat utama.</p><h3>Audit semua titik query</h3><p>Bug seperti ini jarang hanya ada di satu tempat. Cari semua pemakaian pivot, lalu bedakan pembacaan sebagai scope dari penulisan assignment.</p><pre><code class="language-bash">grep -rn "user_unit" app/</code></pre><p>Titik yang perlu diperiksa mencakup endpoint index, show beserta otorisasinya, dashboard, serta modul transaksi yang melibatkan unit asal dan unit tujuan. Jika satu titik terlewat, daftar menampilkan data yang ditolak oleh halaman detail, atau sebaliknya. Verifikasi dengan smoke test per endpoint yang membandingkan jumlah baris dengan sistem referensi. Nilai nol pada modul tertentu hanya valid jika data memang tidak ada di sistem referensi.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Deploy Produksi Self-Provisioning: Tanpa Langkah Manual</title>
       <link>https://hadymaggot.github.io/blog/deploy-produksi-self-provisioning-tanpa-langkah-manual/</link>
