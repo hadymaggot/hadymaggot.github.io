@@ -248,6 +248,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "docker-compose-env-file-variabel-literal",
+     "t": "Docker Compose: Variabel Literal dan Warisan env_file"
+    },
+    {
      "id": "isolasi-database-uji-override-env-diabaikan",
      "t": "Isolasi Database Uji: Override Env yang Diabaikan"
     },
@@ -305,6 +309,10 @@
    "n": "Docker Compose",
    "g": "ops",
    "a": [
+    {
+     "id": "docker-compose-env-file-variabel-literal",
+     "t": "Docker Compose: Variabel Literal dan Warisan env_file"
+    },
     {
      "id": "deploy-produksi-self-provisioning-tanpa-langkah-manual",
      "t": "Deploy Produksi Self-Provisioning: Tanpa Langkah Manual"
@@ -383,6 +391,10 @@
    "n": "Redis",
    "g": "ops",
    "a": [
+    {
+     "id": "docker-compose-env-file-variabel-literal",
+     "t": "Docker Compose: Variabel Literal dan Warisan env_file"
+    },
     {
      "id": "isolasi-database-uji-override-env-diabaikan",
      "t": "Isolasi Database Uji: Override Env yang Diabaikan"
@@ -719,6 +731,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 43
+  "artikel": 44
  }
 }

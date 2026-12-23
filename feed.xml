@@ -6,7 +6,23 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Docker Compose: Variabel Literal dan Warisan env_file</title>
+      <link>https://hadymaggot.github.io/blog/docker-compose-env-file-variabel-literal/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/docker-compose-env-file-variabel-literal/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Docker</category>
+      <category>Troubleshooting</category>
+      <category>DevOps</category>
+      <description>Variabel yang ditulis literal di compose punya dua sumber kebenaran; service yang tidak menimpanya mewarisi nilai .env apa adanya.</description>
+      <content:encoded><![CDATA[<h3>Gejala</h3><p>Pada setup Compose dengan banyak microservice, file override untuk development sering memuat seluruh <code>.env</code> ke tiap service lewat <code>env_file</code>. Blok <code>environment:</code> di file compose utama menimpa nilai dari <code>.env</code>. Akibatnya variabel yang ditulis literal di compose punya dua sumber kebenaran. Service yang menuliskannya memakai nilai compose, sedangkan service yang tidak menuliskannya mewarisi <code>.env</code> apa adanya.</p><p>Gejalanya sunyi. Dua service memanggil endpoint yang sama lewat variabel URL yang sama, tetapi satu berhasil dan satu gagal. Contohnya, <code>.env</code> berisi URL ke port WebSocket sebuah service, padahal endpoint HTTP internalnya ada di port lain. Service pertama aman karena compose menulis port HTTP yang benar. Service kedua mewarisi <code>.env</code>, mengirim request ke port yang salah, lalu menerima 404. Siaran realtime dari service kedua tidak pernah sampai ke browser, dan tidak ada error yang terlihat di sisi klien.</p><h3>Diagnosis</h3><p>Bandingkan nilai efektif di dalam container, bukan isi file. Nilai yang sudah di-resolve oleh Compose dan nilai yang benar-benar dipakai proses dapat diperiksa dengan dua perintah berikut.</p><pre><code class="language-bash">docker compose -f docker-compose.yml -f docker-compose.dev.yml config
+docker compose exec &lt;service&gt; printenv &lt;KEY&gt;</code></pre><p>Jika key yang sama bernilai berbeda di dua service, salah satunya mewarisi <code>.env</code> sementara yang lain ditimpa oleh compose.</p><h3>Perbaikan</h3><p>Tulis semua variabel URL antar-service di compose dalam bentuk interpolasi, dengan default yang sama persis dengan <code>.env.example</code>. File <code>.env</code> lokal kemudian harus identik dengan <code>.env.example</code> untuk key tersebut.</p><pre><code class="language-yaml">services:
+  service-a:
+    environment:
+      PEER_SERVICE_URL: ${PEER_SERVICE_URL:-http://peer:&lt;port-http&gt;}</code></pre><p>Satu script kecil di repo dapat menjaga konsistensi ini. Script membaca <code>.env</code>, membandingkannya dengan default di compose, lalu keluar dengan exit code 1 disertai pesan jika ada yang melenceng.</p><p>Tidak semua selisih antara <code>.env</code> dan compose adalah kesalahan. <code>APP_NAME</code> per service, mailer berjenis log di development, nomor database Redis per service, dan alamat bind server (bukan alamat yang dipakai klien) memang sengaja berbeda. Menyeragamkannya merusak isolasi antar-service.</p><h3>Perubahan tidak berlaku di container yang sudah jalan</h3><p>Environment dibaca saat container dibuat. Mengubah <code>.env</code> atau compose tidak memengaruhi container yang sedang berjalan, sehingga service terkait harus dibuat ulang.</p><pre><code class="language-bash">docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --no-deps &lt;service&gt;</code></pre><p>Tanpa langkah ini, file sudah benar tetapi perilaku runtime masih memakai nilai lama, dan hasil pengujian menyesatkan.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot</title>
       <link>https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/</link>
