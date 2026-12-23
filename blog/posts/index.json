@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-23-docker-compose-env-file-variabel-literal.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-21-scope-multi-tenant-tenant-id-bukan-pivot.json",
       "featured": false
     },
