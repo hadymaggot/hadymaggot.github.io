@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-24-uji-keamanan-destruktif-wajib-rollback.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-23-docker-compose-env-file-variabel-literal.json",
       "featured": false
     },
