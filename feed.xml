@@ -6,7 +6,42 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Uji Keamanan Destruktif: Wajib Ada Rollback</title>
+      <link>https://hadymaggot.github.io/blog/uji-keamanan-destruktif-wajib-rollback/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/uji-keamanan-destruktif-wajib-rollback/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Security</category>
+      <category>Testing</category>
+      <category>DevSecOps</category>
+      <category>Operations</category>
+      <description>Uji keamanan yang menulis data boleh dijalankan jika setiap aksi punya rollback; serangan tanpa reverse aman cukup dideteksi secara pasif.</description>
+      <content:encoded><![CDATA[<p>Uji keamanan yang hanya membaca mudah dijalankan, tetapi banyak kelemahan baru terlihat saat uji menulis data: upload file, mass assignment, atau perubahan konfigurasi. Target uji sering berupa lingkungan dev yang dipakai bersama. Data uji yang tertinggal mengganggu tim lain dan mengotori hasil uji berikutnya.</p>
+<h3>Setiap aksi yang mengubah state punya reverse</h3>
+<p>Check destruktif boleh dijalankan selama tiap aksi yang mengubah state menyertakan cara membalikkannya. Runner yang menulis ke target membersihkan sendiri setelahnya. Laporan dan log mencatat apa yang dibuat beserta langkah manual untuk membalikkannya, untuk kasus ketika rollback otomatis gagal.</p>
+<p>Pada uji upload, polanya adalah blok cleanup yang menghapus file uji yang terlanjur diterima server. Pada uji mass assignment, runner membaca nilai awal field sebelum menyuntikkan nilai baru, lalu mengembalikannya setelah respons diperiksa. Alternatifnya adalah objek buangan yang dibuat khusus untuk uji dan dihapus sesudahnya, sehingga data asli tidak pernah disentuh.</p>
+<h3>Cleanup harus berjalan walau uji gagal</h3>
+<p>Rollback yang hanya berjalan di jalur sukses tidak cukup. Uji yang berhenti di tengah akibat timeout atau error tetap meninggalkan perubahan. Catat setiap perubahan sebelum dikirim, lalu kembalikan di blok finally.</p>
+<pre><code class="language-python">changes = []
+original = read_field(obj, 'role')
+try:
+    changes.append(('field', obj, original))
+    inject(obj, {'role': 'admin'})
+    result = check_privilege(obj)
+finally:
+    for kind, target, value in reversed(changes):
+        try:
+            restore(target, value)
+        except Exception as exc:
+            log_manual_rollback(kind, target, value, exc)
+</code></pre>
+<p>Kegagalan restore tidak boleh ditelan diam-diam. Entri log berisi target dan nilai asli, sehingga operator dapat memulihkannya secara manual.</p>
+<h3>Serangan yang tidak punya reverse aman</h3>
+<p>Sebagian serangan tidak dapat dibalikkan. Remote code execution, denial of service, dan memory corruption, misalnya pada kerentanan implementasi HTTP/2 di web server, dapat menjatuhkan layanan atau merusak state proses tanpa jalan kembali. Untuk kelas ini, payload eksploit tidak dikirim. Deteksi dilakukan secara pasif lewat versi software, banner, dan dukungan HTTP/2 pada target, lalu hasilnya dicocokkan dengan advisory yang berlaku.</p>
+<p>Jika aturan ini dilanggar, akibatnya langsung terasa di lingkungan bersama: layanan mati di tengah pekerjaan tim lain, data uji atau nilai field yang berubah menetap sebagai kerusakan, dan laporan yang tidak dapat dipercaya karena kondisi awal target sudah bergeser.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Docker Compose: Variabel Literal dan Warisan env_file</title>
       <link>https://hadymaggot.github.io/blog/docker-compose-env-file-variabel-literal/</link>
