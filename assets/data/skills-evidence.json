@@ -140,6 +140,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "roadmap-di-repo-catat-keputusan-dan-opsi-ditolak",
+     "t": "Roadmap di Repo: Catat Keputusan dan Opsi yang Ditolak"
+    },
+    {
      "id": "pesan-commit-tanpa-rujukan-orang",
      "t": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti"
     },
@@ -511,6 +515,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "roadmap-di-repo-catat-keputusan-dan-opsi-ditolak",
+     "t": "Roadmap di Repo: Catat Keputusan dan Opsi yang Ditolak"
+    },
+    {
      "id": "pesan-commit-tanpa-rujukan-orang",
      "t": "Pesan Commit: Catat Perubahan, Bukan Siapa yang Diikuti"
     },
@@ -731,6 +739,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 45
+  "artikel": 46
  }
 }

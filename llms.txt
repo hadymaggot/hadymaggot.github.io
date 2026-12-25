@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Roadmap di Repo: Catat Keputusan dan Opsi yang Ditolak](https://hadymaggot.github.io/blog/roadmap-di-repo-catat-keputusan-dan-opsi-ditolak/): Roadmap di repo perlu memuat keputusan arsitektur beserta opsi yang ditolak, dan diperbarui pada commit yang sama dengan perubahan kodenya.
 - [Uji Keamanan Destruktif: Wajib Ada Rollback](https://hadymaggot.github.io/blog/uji-keamanan-destruktif-wajib-rollback/): Uji keamanan yang menulis data boleh dijalankan jika setiap aksi punya rollback; serangan tanpa reverse aman cukup dideteksi secara pasif.
 - [Docker Compose: Variabel Literal dan Warisan env_file](https://hadymaggot.github.io/blog/docker-compose-env-file-variabel-literal/): Variabel yang ditulis literal di compose punya dua sumber kebenaran; service yang tidak menimpanya mewarisi nilai .env apa adanya.
 - [Scope Multi-Tenant: Pakai Tenant ID, Bukan Tabel Pivot](https://hadymaggot.github.io/blog/scope-multi-tenant-tenant-id-bukan-pivot/): Scope data per role memakai tenant ID dari gateway, bukan tabel pivot. Pivot kosong membuat semua akun melihat nol data, dan tenant kosong harus fail closed.
