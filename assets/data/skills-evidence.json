@@ -515,6 +515,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal",
+     "t": "Update Tool Pihak Ketiga Tanpa Menimpa Patch Lokal"
+    },
+    {
      "id": "roadmap-di-repo-catat-keputusan-dan-opsi-ditolak",
      "t": "Roadmap di Repo: Catat Keputusan dan Opsi yang Ditolak"
     },
@@ -739,6 +743,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 46
+  "artikel": 47
  }
 }
