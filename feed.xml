@@ -6,7 +6,24 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Update Tool Pihak Ketiga Tanpa Menimpa Patch Lokal</title>
+      <link>https://hadymaggot.github.io/blog/update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Tooling</category>
+      <category>Workflow</category>
+      <category>DevOps</category>
+      <description>Perintah update dari installer pihak ketiga menimpa patch lokal. Perbarui lewat clone sementara, baca diff, lalu pasang kembali penyesuaian lokal.</description>
+      <content:encoded><![CDATA[<h3>Gejala dan penyebab</h3><p>Sebuah paket template atau konfigurasi pihak ketiga disalin ke direktori lokal, lalu disesuaikan dengan kebutuhan setempat. Deskripsinya dipersempit, izin menjalankan perintah tertentu dicabut, dan satu modul sengaja tidak dipasang karena bertentangan dengan aturan yang sudah berlaku. Setiap file juga mendapat bagian "Catatan lokal". Paket itu menyediakan installer dengan opsi <code>--update</code>. Setelah opsi itu dijalankan, seluruh penyesuaian hilang, modul yang ditolak kembali terpasang, dan installer menambahkan baris pointer ke file konfigurasi global lain.</p><p>Installer menganggap direktori target sepenuhnya miliknya. Ia menyalin file upstream versi terbaru tanpa membandingkannya dengan isi yang sudah ada, sehingga file yang diubah secara lokal diperlakukan sama dengan file asli. Side effect pada file di luar direktori target baru terlihat ketika seseorang memeriksa diff konfigurasi global. Ini bukan bug installer, karena installer memang dirancang untuk instalasi yang tidak diubah.</p><h3>Diagnosis</h3><p>Langkah pertama adalah mengetahui versi upstream yang terpasang, yaitu tag dan commit saat file disalin. Tanpa catatan itu, patch lokal tidak dapat dipisahkan dari perubahan upstream. Jika versinya diketahui, selisih antara upstream dan isi terpasang adalah daftar patch lokal yang harus dipertahankan.</p><pre><code class="language-bash">git clone --depth 1 --branch &lt;installed-tag&gt; &lt;repo-url&gt; /tmp/base
+diff -ru /tmp/base/&lt;subdir&gt; &lt;install-dir&gt; &gt; local-changes.diff</code></pre><h3>Perbaikan</h3><p>Update dilakukan secara manual melalui direktori sementara. Clone versi baru, lalu baca diff antara versi lama dan versi baru agar perubahan upstream dipahami sebelum dipasang. Setelah itu salin hanya modul yang memang dipakai, pasang kembali patch lokal, dan bandingkan ulang hasilnya dengan upstream.</p><pre><code class="language-bash">git clone --depth 1 --branch &lt;new-tag&gt; &lt;repo-url&gt; /tmp/new
+diff -ru /tmp/base/&lt;subdir&gt; /tmp/new/&lt;subdir&gt;
+cp -r /tmp/new/&lt;subdir&gt;/&lt;module&gt; &lt;install-dir&gt;/
+# re-apply local changes recorded in local-changes.diff
+diff -ru /tmp/new/&lt;subdir&gt; &lt;install-dir&gt;</code></pre><p>Diff terakhir harus berisi tepat penyesuaian lokal yang tercatat, tidak lebih dan tidak kurang. Agar langkah ini dapat diulang, simpan catatan yang memuat versi terpasang, daftar modul yang sengaja tidak dipasang beserta alasannya, dan larangan menjalankan installer otomatis. Penyesuaian di dalam file sebaiknya dikumpulkan dalam satu bagian bertanda agar mudah dikenali saat dipasang kembali.</p><h3>Akibat jika aturan dilanggar</h3><p>Menjalankan installer di atas instalasi yang sudah diubah mengembalikan semua keputusan lokal ke bawaan upstream tanpa peringatan. Izin perintah yang sengaja dicabut aktif kembali, modul yang ditolak ikut dimuat, dan file konfigurasi lain berubah tanpa review. Kerusakan seperti ini sering baru terdeteksi setelah perilaku sistem berubah, dan saat itu versi lama yang menjadi acuan sudah tertimpa.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Roadmap di Repo: Catat Keputusan dan Opsi yang Ditolak</title>
       <link>https://hadymaggot.github.io/blog/roadmap-di-repo-catat-keputusan-dan-opsi-ditolak/</link>
