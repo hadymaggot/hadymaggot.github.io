@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restore Database Laravel: Reset Cache Permission Spatie | Ahadizapto</title>
+    <meta name="description" content="Setelah restore database, cache permission Spatie masih menyimpan snapshot lama sehingga can() salah menolak akses. Reset cache wajib dilakukan.">
+    <link rel="canonical" href="https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/">
+    <link rel="alternate" type="text/markdown" href="https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/index.md">
+    <link rel="icon" href="/assets/images/ico2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="alternate" type="application/rss+xml" title="Blog Ahadizapto" href="/feed.xml">
+    <meta name="theme-color" content="#7AC55A">
+    <meta name="author" content="Sapto Hadi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="keywords" content="Laravel, Database, Redis, Troubleshooting">
+    <meta property="og:site_name" content="Ahadizapto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Restore Database Laravel: Reset Cache Permission Spatie">
+    <meta property="og:description" content="Setelah restore database, cache permission Spatie masih menyimpan snapshot lama sehingga can() salah menolak akses. Reset cache wajib dilakukan.">
+    <meta property="og:url" content="https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/">
+    <meta property="og:image" content="https://hadymaggot.github.io/assets/images/og/restore-database-laravel-reset-cache-permission-spatie.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Restore Database Laravel: Reset Cache Permission Spatie">
+    <meta property="article:published_time" content="2026-12-28">
+    <meta property="article:author" content="https://hadymaggot.github.io/">
+    <meta property="article:tag" content="Laravel">
+    <meta property="article:tag" content="Database">
+    <meta property="article:tag" content="Redis">
+    <meta property="article:tag" content="Troubleshooting">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@hadymaggot">
+    <meta name="twitter:creator" content="@hadymaggot">
+    <meta name="twitter:title" content="Restore Database Laravel: Reset Cache Permission Spatie">
+    <meta name="twitter:description" content="Setelah restore database, cache permission Spatie masih menyimpan snapshot lama sehingga can() salah menolak akses. Reset cache wajib dilakukan.">
+    <meta name="twitter:image" content="https://hadymaggot.github.io/assets/images/og/restore-database-laravel-reset-cache-permission-spatie.png">
+    <style>
+        body { background-color: var(--dark-color); color: var(--text-color); font-family: 'Poppins', sans-serif; margin: 0; height: auto; min-height: 100vh; }
+        .post-page { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .post-nav { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; margin: -2rem -1rem 1.5rem; padding: 0.9rem 1rem; background: rgba(18, 18, 18, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(122, 197, 90, 0.2); font-family: 'JetBrains Mono', monospace; }
+        .post-nav a, .post-body a, .post-page a { color: var(--primary-color); }
+        .breadcrumb { font-size: 0.85rem; opacity: 0.85; margin-bottom: 1rem; }
+        .breadcrumb a { text-decoration: none; }
+        .post-page h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.8; margin-bottom: 1rem; }
+        .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .post-tags a, .post-tags span { color: var(--primary-color); padding: 0.1rem 0.5rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 4px; text-decoration: none; }
+        .post-body { line-height: 1.8; }
+        .post-body p, .post-body ul, .post-body ol { margin: 0 0 1rem; }
+        .post-body ul, .post-body ol { padding-left: 1.5rem; }
+        .post-body li { margin-bottom: 0.35rem; }
+        .post-body h3 { margin: 2rem 0 0.75rem; color: var(--secondary-color); }
+        .post-body pre { overflow-x: auto; padding: 1rem; background: var(--terminal-bg); border-radius: 4px; }
+        .post-body code { font-family: 'JetBrains Mono', monospace; }
+        .post-author { margin-top: 2.5rem; padding: 1rem 1.2rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 6px; line-height: 1.7; }
+        .post-related { margin-top: 2rem; }
+        .post-related h2 { font-size: 1.2rem; color: var(--secondary-color); }
+        .post-related ul { list-style: none; padding: 0; margin: 0; }
+        .post-related li { margin-bottom: 0.7rem; }
+        .post-related span { display: block; opacity: 0.75; font-size: 0.9rem; }
+        .post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .post-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; border: 1px solid rgba(122, 197, 90, 0.3); border-radius: 8px; text-decoration: none; transition: border-color 0.2s ease; }
+        .post-pager a:hover, .post-pager a:focus-visible { border-color: var(--primary-color); }
+        .pager-next { text-align: right; align-items: flex-end; }
+        .pager-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .pager-title { color: var(--text-color); line-height: 1.4; }
+        @media (max-width: 600px) { .post-pager { grid-template-columns: 1fr; } .pager-next { text-align: left; align-items: flex-start; } }
+        .post-back { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; }
+        .code-block { margin: 1rem 0; border: 1px solid rgba(122, 197, 90, 0.25); border-radius: 8px; overflow: hidden; background: var(--terminal-bg); }
+        .code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.75rem; background: rgba(122, 197, 90, 0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--secondary-color); }
+        .code-copy { background: transparent; color: var(--primary-color); border: 1px solid rgba(122, 197, 90, 0.4); border-radius: 4px; padding: 0.15rem 0.6rem; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+        .code-copy:hover, .code-copy:focus-visible { background: var(--primary-color); color: var(--dark-color); }
+        .code-block pre { margin: 0; border-radius: 0; background: transparent; font-size: 0.85rem; line-height: 1.6; }
+        .hljs { background: transparent; color: #e6e6e6; }
+        .hljs-comment, .hljs-quote { color: #7f8c8d; font-style: italic; }
+        .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff7b72; }
+        .hljs-string, .hljs-regexp, .hljs-addition { color: #e9c46a; }
+        .hljs-number, .hljs-symbol, .hljs-bullet { color: #f4a261; }
+        .hljs-title, .hljs-section, .hljs-function .hljs-title { color: #7aa2f7; }
+        .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #bb9af7; }
+        .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #7dcfff; }
+        .hljs-meta, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c3db65; }
+        .hljs-deletion { color: #ff7b72; background: rgba(255, 123, 114, 0.12); }
+        .hljs-addition { background: rgba(122, 197, 90, 0.12); }
+    </style>
+    <script src="/assets/js/vendor/highlight.min.js" defer></script>
+    <script src="/assets/js/code.js" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/#article", "headline": "Restore Database Laravel: Reset Cache Permission Spatie", "description": "Setelah restore database, cache permission Spatie masih menyimpan snapshot lama sehingga can() salah menolak akses. Reset cache wajib dilakukan.", "image": ["https://hadymaggot.github.io/assets/images/og/restore-database-laravel-reset-cache-permission-spatie.png"], "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "id", "wordCount": 299, "keywords": "Laravel, Database, Redis, Troubleshooting", "articleSection": "Laravel", "url": "https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/"}, "author": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "publisher": {"@type": "Person", "@id": "https://hadymaggot.github.io/#person", "name": "Sapto Hadi", "alternateName": ["Ahadizapto", "hadymaggot"], "url": "https://hadymaggot.github.io/"}, "isPartOf": {"@id": "https://hadymaggot.github.io/blog.html#blog"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://hadymaggot.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hadymaggot.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Restore Database Laravel: Reset Cache Permission Spatie", "item": "https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/"}]}</script>
+</head>
+
+<body>
+    <main class="post-page">
+        <nav class="post-nav" aria-label="Navigasi">
+            <a href="/">~/ahadizapto</a>
+            <a href="/blog.html">/blog</a>
+            <a href="/feed.xml">rss</a>
+        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> &rsaquo; <a href="/blog.html">Blog</a> &rsaquo; Restore Database Laravel: Reset Cache Permission Spatie</nav>
+        <article>
+            <h1>Restore Database Laravel: Reset Cache Permission Spatie</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-28">28 Desember 2026</time></span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 3 menit baca</span>
+            </div>
+            <div class="post-tags"><a href="/blog/tag/laravel/">Laravel</a><a href="/blog/tag/database/">Database</a><a href="/blog/tag/redis/">Redis</a><a href="/blog/tag/troubleshooting/">Troubleshooting</a></div>
+            <div class="post-body">
+                <p>Setelah database di-restore dari backup, aplikasi Laravel yang memakai spatie/laravel-permission dapat berperilaku tidak konsisten. Seorang pengguna ditolak dengan 403 pada endpoint yang seharusnya boleh diakses, padahal role-nya memiliki permission yang dibutuhkan. Restore biasanya diperlukan karena <code>migrate:fresh --seed</code> menghapus data transaksional yang tidak diisi ulang oleh seeder, sehingga database hanya berisi master data dan akun bawaan.</p><h3>Gejala</h3><p>Middleware <code>permission:log.view</code>, <code>$user-&gt;can('log.view')</code>, dan <code>hasPermissionTo()</code> mengembalikan false. Sementara itu <code>getAllPermissions()</code> tetap mengembalikan daftar yang benar. Resource yang dikirim ke frontend memakai method terakhir, sehingga frontend menampilkan menu dan tombol yang tersedia, tetapi backend menolak request-nya. Keduanya tampak tidak sepakat tentang hak akses yang sama.</p><h3>Penyebab</h3><p>Package menyimpan daftar permission, role, dan relasi pivot di cache dengan key <code>spatie.permission.cache</code>, umumnya di Redis. Pengecekan <code>can()</code> dan <code>hasPermissionTo()</code> membaca cache itu, sedangkan <code>getAllPermissions()</code> menjalankan query relasi langsung ke database. Restore mengganti isi tabel <code>permissions</code>, <code>roles</code>, dan pivot di level database tanpa melewati Eloquent, sehingga event yang biasanya menghapus cache tidak pernah terpicu. Cache tetap memegang snapshot sebelum restore.</p><h3>Diagnosis dan perbaikan</h3><p>Bandingkan kedua jalur pada akun yang sama lewat tinker. Hasil false pada yang pertama dan true pada yang kedua menunjukkan cache yang basi.</p><pre><code class="language-php">$user = App\Models\User::find(&lt;id&gt;);
+$user-&gt;can('log.view');
+$user-&gt;getAllPermissions()-&gt;pluck('name')-&gt;contains('log.view');</code></pre><p>Perbaikannya adalah mengosongkan cache itu pada service yang memegang tabel permission. Langkah ini sebaiknya menjadi bagian tetap dari prosedur restore, bersama snapshot pengaman sebelum data ditimpa.</p><pre><code class="language-bash">pg_dump -Fc &lt;db&gt; -f /tmp/&lt;db&gt;-pre-restore.dump
+pg_restore --clean --if-exists --no-owner -d &lt;db&gt; /tmp/&lt;db&gt;.dump
+docker compose exec &lt;service&gt; php artisan permission:cache-reset</code></pre><h3>Akibat jika dilewati</h3><p>Pengguna sah tertolak tanpa error yang jelas di log, dan gejalanya sulit dikenali karena data di database sudah benar. Risiko sebaliknya lebih serius: permission yang sudah dicabut sebelum backup dibuat dapat tetap berlaku karena snapshot lama di cache masih mengizinkannya. Selama cache belum direset, hak akses yang ditegakkan aplikasi tidak sama dengan isi database.</p>
+            </div>
+            <aside class="post-author">Ditulis oleh <a href="/">Saya</a></aside>
+        </article>
+        <section class="post-related">
+            <h2>Artikel terkait</h2>
+            <ul><li><a href="/blog/mutex-scheduler-tertahan-redis/">Mutex Scheduler Laravel yang Tertahan di Redis</a><span>Command terjadwal berhenti tanpa error setelah restart. Mutex withoutOverlapping() tertinggal di Redis dan…</span></li><li><a href="/blog/laravel-preventstrayrequests-test-tanpa-panggilan-keluar/">Laravel preventStrayRequests: Test Tanpa Panggilan Keluar</a><span>Test Laravel yang memanggil HTTP sungguhan bisa mengubah data bersama. preventStrayRequests menutup jalur…</span></li><li><a href="/blog/rekonsiliasi-data-legacy-jangan-join-lewat-kunci-alami/">Rekonsiliasi Data Legacy: Jangan Join lewat Kunci Alami</a><span>Join lewat entitas dan periode menghasilkan selisih palsu saat rekonsiliasi data legacy. Telusuri legacy_id…</span></li></ul>
+        </section>
+        <nav class="post-pager" aria-label="Artikel sebelum dan sesudah"><a class="pager-prev" href="/blog/update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal/" rel="prev"><span class="pager-label">&larr; Sebelumnya</span><span class="pager-title">Update Tool Pihak Ketiga Tanpa Menimpa Patch Lokal</span></a><span></span></nav>
+        <p class="post-back"><a href="/blog.html">&larr; Semua artikel</a></p>
+    </main>
+</body>
+
+</html>
