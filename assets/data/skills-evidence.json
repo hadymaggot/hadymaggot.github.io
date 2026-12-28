@@ -5,6 +5,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "restore-database-laravel-reset-cache-permission-spatie",
+     "t": "Restore Database Laravel: Reset Cache Permission Spatie"
+    },
+    {
      "id": "entrypoint-tanpa-set-e-container-naik-migration-gagal",
      "t": "Entrypoint Tanpa set -e: Container Naik, Migration Gagal"
     },
@@ -24,6 +28,10 @@
    "n": "Laravel",
    "g": "dev",
    "a": [
+    {
+     "id": "restore-database-laravel-reset-cache-permission-spatie",
+     "t": "Restore Database Laravel: Reset Cache Permission Spatie"
+    },
     {
      "id": "audit-rbac-permission-seeded-tidak-dienforce",
      "t": "Audit RBAC: Permission yang Di-seed tapi Tidak Di-enforce"
@@ -252,6 +260,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "restore-database-laravel-reset-cache-permission-spatie",
+     "t": "Restore Database Laravel: Reset Cache Permission Spatie"
+    },
+    {
      "id": "docker-compose-env-file-variabel-literal",
      "t": "Docker Compose: Variabel Literal dan Warisan env_file"
     },
@@ -313,6 +325,10 @@
    "n": "Docker Compose",
    "g": "ops",
    "a": [
+    {
+     "id": "restore-database-laravel-reset-cache-permission-spatie",
+     "t": "Restore Database Laravel: Reset Cache Permission Spatie"
+    },
     {
      "id": "docker-compose-env-file-variabel-literal",
      "t": "Docker Compose: Variabel Literal dan Warisan env_file"
@@ -395,6 +411,10 @@
    "n": "Redis",
    "g": "ops",
    "a": [
+    {
+     "id": "restore-database-laravel-reset-cache-permission-spatie",
+     "t": "Restore Database Laravel: Reset Cache Permission Spatie"
+    },
     {
      "id": "docker-compose-env-file-variabel-literal",
      "t": "Docker Compose: Variabel Literal dan Warisan env_file"
@@ -743,6 +763,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 47
+  "artikel": 48
  }
 }

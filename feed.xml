@@ -6,7 +6,24 @@
     <atom:link href="https://hadymaggot.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Catatan teknis seputar security, operations, dan software engineering.</description>
     <language>id</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Restore Database Laravel: Reset Cache Permission Spatie</title>
+      <link>https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/</link>
+      <guid isPermaLink="true">https://hadymaggot.github.io/blog/restore-database-laravel-reset-cache-permission-spatie/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sapto Hadi</dc:creator>
+      <category>Laravel</category>
+      <category>Database</category>
+      <category>Redis</category>
+      <category>Troubleshooting</category>
+      <description>Setelah restore database, cache permission Spatie masih menyimpan snapshot lama sehingga can() salah menolak akses. Reset cache wajib dilakukan.</description>
+      <content:encoded><![CDATA[<p>Setelah database di-restore dari backup, aplikasi Laravel yang memakai spatie/laravel-permission dapat berperilaku tidak konsisten. Seorang pengguna ditolak dengan 403 pada endpoint yang seharusnya boleh diakses, padahal role-nya memiliki permission yang dibutuhkan. Restore biasanya diperlukan karena <code>migrate:fresh --seed</code> menghapus data transaksional yang tidak diisi ulang oleh seeder, sehingga database hanya berisi master data dan akun bawaan.</p><h3>Gejala</h3><p>Middleware <code>permission:log.view</code>, <code>$user-&gt;can('log.view')</code>, dan <code>hasPermissionTo()</code> mengembalikan false. Sementara itu <code>getAllPermissions()</code> tetap mengembalikan daftar yang benar. Resource yang dikirim ke frontend memakai method terakhir, sehingga frontend menampilkan menu dan tombol yang tersedia, tetapi backend menolak request-nya. Keduanya tampak tidak sepakat tentang hak akses yang sama.</p><h3>Penyebab</h3><p>Package menyimpan daftar permission, role, dan relasi pivot di cache dengan key <code>spatie.permission.cache</code>, umumnya di Redis. Pengecekan <code>can()</code> dan <code>hasPermissionTo()</code> membaca cache itu, sedangkan <code>getAllPermissions()</code> menjalankan query relasi langsung ke database. Restore mengganti isi tabel <code>permissions</code>, <code>roles</code>, dan pivot di level database tanpa melewati Eloquent, sehingga event yang biasanya menghapus cache tidak pernah terpicu. Cache tetap memegang snapshot sebelum restore.</p><h3>Diagnosis dan perbaikan</h3><p>Bandingkan kedua jalur pada akun yang sama lewat tinker. Hasil false pada yang pertama dan true pada yang kedua menunjukkan cache yang basi.</p><pre><code class="language-php">$user = App\Models\User::find(&lt;id&gt;);
+$user-&gt;can('log.view');
+$user-&gt;getAllPermissions()-&gt;pluck('name')-&gt;contains('log.view');</code></pre><p>Perbaikannya adalah mengosongkan cache itu pada service yang memegang tabel permission. Langkah ini sebaiknya menjadi bagian tetap dari prosedur restore, bersama snapshot pengaman sebelum data ditimpa.</p><pre><code class="language-bash">pg_dump -Fc &lt;db&gt; -f /tmp/&lt;db&gt;-pre-restore.dump
+pg_restore --clean --if-exists --no-owner -d &lt;db&gt; /tmp/&lt;db&gt;.dump
+docker compose exec &lt;service&gt; php artisan permission:cache-reset</code></pre><h3>Akibat jika dilewati</h3><p>Pengguna sah tertolak tanpa error yang jelas di log, dan gejalanya sulit dikenali karena data di database sudah benar. Risiko sebaliknya lebih serius: permission yang sudah dicabut sebelum backup dibuat dapat tetap berlaku karena snapshot lama di cache masih mengizinkannya. Selama cache belum direset, hak akses yang ditegakkan aplikasi tidak sama dengan isi database.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Update Tool Pihak Ketiga Tanpa Menimpa Patch Lokal</title>
       <link>https://hadymaggot.github.io/blog/update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal/</link>
