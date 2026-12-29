@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-29-triase-uat-baca-kolom-notes-bukan-hanya-status.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-28-restore-database-laravel-reset-cache-permission-spatie.json",
       "featured": false
     },
