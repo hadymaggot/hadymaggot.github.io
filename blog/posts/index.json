@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2026-12-31-ruff-format-error-lama-tetap-diperbaiki.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-29-triase-uat-baca-kolom-notes-bukan-hanya-status.json",
       "featured": false
     },
