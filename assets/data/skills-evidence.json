@@ -102,6 +102,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "ruff-format-error-lama-tetap-diperbaiki",
+     "t": "Ruff Format di CI: Error Lama Tetap Harus Diperbaiki"
+    },
+    {
      "id": "ekstraksi-image-pdf-teks-putih-latar-transparan",
      "t": "Ekstraksi Image PDF: Teks Putih di Latar Transparan"
     },
@@ -535,6 +539,10 @@
    "g": "ops",
    "a": [
     {
+     "id": "ruff-format-error-lama-tetap-diperbaiki",
+     "t": "Ruff Format di CI: Error Lama Tetap Harus Diperbaiki"
+    },
+    {
      "id": "update-tool-pihak-ketiga-tanpa-menimpa-patch-lokal",
      "t": "Update Tool Pihak Ketiga Tanpa Menimpa Patch Lokal"
     },
@@ -763,6 +771,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 49
+  "artikel": 50
  }
 }
