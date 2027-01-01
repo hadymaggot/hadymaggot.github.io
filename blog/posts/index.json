@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "file": "2027-01-01-metrik-total-vs-sum-baris-menipu-validasi-migrasi.json",
+      "featured": false
+    },
+    {
       "file": "2026-12-31-ruff-format-error-lama-tetap-diperbaiki.json",
       "featured": false
     },
