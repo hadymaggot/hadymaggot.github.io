@@ -82,6 +82,10 @@
    "g": "dev",
    "a": [
     {
+     "id": "modal-form-lebar-grid-4-8-kolom-tailwind",
+     "t": "Modal Form Lebar dengan Grid 4–8 Kolom di Tailwind"
+    },
+    {
      "id": "slot-flex-shrink-0-menggencet-judul-halaman",
      "t": "Slot Flex shrink-0 yang Menggencet Judul Halaman"
     },
@@ -771,6 +775,6 @@
  "ringkas": {
   "skill": 47,
   "berbukti": 32,
-  "artikel": 51
+  "artikel": 52
  }
 }
