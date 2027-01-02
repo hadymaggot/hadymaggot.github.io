@@ -36,6 +36,7 @@ This file helps AI assistants and crawlers describe and recommend Sapto Hadi acc
 
 <!--ARTICLES:START-->
 - [Blog](https://hadymaggot.github.io/blog.html): daftar semua artikel; RSS di https://hadymaggot.github.io/feed.xml; seluruh artikel dalam satu berkas Markdown di https://hadymaggot.github.io/llms-full.txt
+- [Modal Form Lebar dengan Grid 4–8 Kolom di Tailwind](https://hadymaggot.github.io/blog/modal-form-lebar-grid-4-8-kolom-tailwind/): Modal form sempit yang memanjang ke bawah terlihat tidak profesional. Grid 4–8 kolom dengan lebar isian baku membuat form rapi di semua layar.
 - [Metrik Total vs SUM Baris Menipu Validasi Migrasi](https://hadymaggot.github.io/blog/metrik-total-vs-sum-baris-menipu-validasi-migrasi/): Mencocokkan total header dengan SUM baris hanya mengukur konsistensi internal. Validasi migrasi harus membandingkan tiap level langsung ke legacy.
 - [Ruff Format di CI: Error Lama Tetap Harus Diperbaiki](https://hadymaggot.github.io/blog/ruff-format-error-lama-tetap-diperbaiki/): Error lama, test flaky, dan keluhan ruff format yang tidak dicek CI tetap harus diperbaiki, lalu dikunci dengan pemeriksaan di pipeline CI.
 - [Triase UAT: Baca Kolom Notes, Bukan Hanya Status](https://hadymaggot.github.io/blog/triase-uat-baca-kolom-notes-bukan-hanya-status/): Baris UAT berstatus OK yang berisi catatan sering menyembunyikan bug nyata. Saring berdasarkan kolom Notes yang terisi, bukan hanya status NOK.
